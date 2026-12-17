@@ -1,6 +1,7 @@
 # How Fast Should Tasks Be Automated? Wages in the Long Run and over Finite Horizons with Optimal Saving
 
 Tohid Atashbar. Version 1.0, 17 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25310780 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25310781
 
 ## What this is
 
