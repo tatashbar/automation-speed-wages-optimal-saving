@@ -1,0 +1,32 @@
+Korinek-Suh Table 2 parameters: A=0.5 rho=0.04 delta=0.1 eta=2 sigma=0.5 gamma0=0.392 K0=4.6; a*=0.0900
+
+1. five-piece schedules against the best constant rate
+T=10 W: best constant a=0.05325 value 15.195404 | schedule 0.2000 0.0253 0.0000 0.0000 0.0000 value 16.530257 | relative gain 8.7846%
+T=10 U: best constant a=0.05071 value 3.3616929 | schedule 0.2000 0.0000 0.0000 0.0000 0.0000 value 3.8274173 | consumption-equivalent gain 5.8133%
+T=25 W: best constant a=0.08570 value 61.788626 | schedule 0.2000 0.2000 0.0000 0.0000 0.0000 value 118.38687 | relative gain 91.5998%
+T=25 U: best constant a=0.08022 value 11.022445 | schedule 0.2000 0.0573 0.0000 0.0000 0.0000 value 14.018864 | consumption-equivalent gain 20.8779%
+T=50 W: best constant a=0.09524 value 799.7414 | schedule 0.2000 0.2000 0.0292 0.0000 0.0000 value 6803.7481 | relative gain 750.7435%
+T=50 U: best constant a=0.09066 value 27.282707 | schedule 0.1786 0.0465 0.0644 0.0000 0.0000 value 33.192513 | consumption-equivalent gain 31.4415%
+
+2. a_t = a* + sigma*1.2/(1+t) against constant a* (wage ratio)
+last date with schedule wage below constant-a* wage: 42.62 years
+t=   10  w(schedule)/w(a*) = 0.394708 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 0.1585
+t=   25  w(schedule)/w(a*) = 0.598715 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 0.3299
+t=   50  w(schedule)/w(a*) = 1.191573 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 0.5743
+t=  100  w(schedule)/w(a*) = 2.485534 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 1.0000
+t=  200  w(schedule)/w(a*) = 4.598707 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 1.7411
+t=  500  w(schedule)/w(a*) = 9.342698 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 3.6239
+t= 1000  w(schedule)/w(a*) = 15.501003 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 6.3096
+t= 1500  w(schedule)/w(a*) = 20.767215 ; t^{1/(1-sigma)-p} scale (t/100)^0.8 = 8.7272
+
+3. representative household value V(a) (utility C^{1-eta}/(1-eta), truncated at 400 years)
+a=0.000  V=-14.88035564  C0=1.60283692
+a=0.030  V=-8.35089924  C0=1.61216305
+a=0.060  V=-6.35909789  C0=1.60679924
+a=0.090  V=-5.41486905  C0=1.59210175
+a=0.120  V=-4.87905507  C0=1.57167622
+a=0.150  V=-4.54553290  C0=1.54813931
+a=0.180  V=-4.32629091  C0=1.52337524
+a=0.210  V=-4.17710689  C0=1.49867112
+a=0.240  V=-4.07257372  C0=1.47561355
+a=0.270  V=-3.99636726  C0=1.45560315

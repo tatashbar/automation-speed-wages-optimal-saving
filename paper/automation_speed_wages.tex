@@ -1,0 +1,1062 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\newcommand{\cbar}{\bar c}
+\newcommand{\astar}{a^{*}}
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={How fast should tasks be automated? Wages in the long run and over finite horizons with optimal saving}}
+
+\title{How fast should tasks be automated?\\ Wages in the long run and over finite horizons with optimal saving}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In a task-based growth model in which a constant fraction $a$ of the remaining tasks is automated per year, Korinek and Suh (2024) show, with a fixed saving rate, that long-run wage growth is highest at
+$a^*=(1-\sigma)G$, $G=(A-\rho-\delta)/\eta$. With optimal saving we prove that every optimal path
+converges to the regime the thresholds predict, and that at $a^*$ the wage grows like $t^{-1/(1-\sigma)}e^{Gt}$.
+For $\eta\le1$ no automation path raises the wage above a ceiling of order $e^{Gt}$. Constant $a^*$ is not the
+best long-run schedule: rates that approach $a^*$ from above at a suitable speed give wages larger by
+a growing power of $t$, and no such schedule is best. Over finite horizons we compute two examples, in which the
+long-run criterion is a poor guide to the timing of automation: the constant rate that maximizes a worker's
+cumulative wage is 16 to 59 percent of $a^*$ over 10 years and 6 to 10 percent above $a^*$ over 50 years. In the
+first example, locally optimal schedules that automate fast early and then stop raise a worker's cumulative wage by
+9 percent over 10 years and almost twofold over 25 years relative to the best constant rate, but leave wages
+bounded in the long run.
+\end{abstract}
+
+\noindent\textbf{Keywords:} automation; tasks; capital accumulation; optimal saving; wages; labor share;
+finite horizons.
+
+\noindent\textbf{JEL codes:} E25, J23, O33, O41.
+
+\section{Introduction}
+
+How fast should tasks be automated if the aim is to raise wages? In task-based models automation has two
+opposite effects on workers. It displaces labor from the tasks that machines take over, and it raises the return
+to capital, which is then accumulated and raises the productivity of the labor that remains in the other tasks.
+Which effect wins depends on the speed of automation relative to the speed at which capital can be accumulated.
+Korinek and Suh (2024) make this precise in a model in which a constant fraction of the remaining tasks is
+automated each period, tasks are combined with an elasticity of substitution $\sigma<1$, and the saving rate is
+fixed. They show that wages grow without bound if automation is slow enough and settle at a constant if it is fast,
+and (their Proposition 12) that long-run wage growth is highest at the automation rate
+\[
+a^{*}=(1-\sigma)\,G,\qquad G=\frac{A-\rho-\delta}{\eta},
+\]
+where $A$ is the productivity of capital, $\rho$ the discount rate, $\delta$ depreciation and $1/\eta$ the
+elasticity of intertemporal substitution. At $a^*$ wages grow at rate $G$, the largest growth rate of capital in an
+economy with an $AK$ technology.
+
+This paper asks two questions about this rate. First, is it robust to optimal saving, which is the setting in
+which $\rho$ and $\eta$ have their meaning? Second, is it a good guide for a policy that cares about wages over
+the next decades rather than about the limit of their growth rate?
+
+The answer to the first question is yes, with qualifications. Theorem~\ref{thm:longrun} proves that every optimal
+path converges to the regime that the thresholds predict: balanced growth at rate $a/(1-\sigma)$ with a positive
+labor share if $a<a^*$, growth of capital at rate $G$ with a vanishing labor share if $a>a^*$, and, at $a^*$ itself,
+a labor share that falls like $1/t$ and a wage of order $t^{-1/(1-\sigma)}e^{Gt}$. Theorem~\ref{thm:tent} then
+gives the long-run wage growth rate as a function of $a$: it rises as $a/(1-\sigma)$ up to $a^*$, falls as
+$(G-a)/\sigma$ up to $G$ and is zero beyond. The representative household never loses from faster automation,
+and gains strictly from it below $G$, so above $a^*$ a worker without capital and the owner of capital rank automation speeds in opposite ways. For
+$\eta\le1$ the wage on every path, whatever the automation schedule, is below a ceiling that grows like $e^{Gt}$,
+and the discounted wage $\int_0^\infty e^{-Gt}w_t\,dt$ is bounded by a constant that depends only on initial
+capital and the parameters (Theorem~\ref{thm:bounds}). The ceiling explains the peak at $a^*$: the wage is
+limited by the scarcity of unautomated tasks when automation is slow and by the scarcity of capital when it is
+fast, and the two limits meet when the share of unautomated tasks falls at rate $(1-\sigma)G$. Yet constant $a^*$
+is not the best schedule for long-run wages. Rates $a_t=a^*+\sigma h_t$ with $h_t$ positive, decreasing to zero
+and $\int e^{-\int h}<\infty$ give wages of order $e^{Gt-\int_0^t h}$, which for $h_t=p/(t_0+t)$ with
+$1<p<1/(1-\sigma)$ exceeds the wage under constant $a^*$ by a factor that grows like a power of $t$; every such
+schedule is beaten by a slower one, so there is no best schedule (Theorem~\ref{thm:schedules}).
+
+The answer to the second question is mostly no. Proposition~\ref{prop:finite} gives a ceiling for the wage over a
+finite horizon that holds for any saving rule and any cost of adopting automation; it confirms that the wage can
+only be near its largest possible level when cumulative automation is near a particular path, but it is far from
+tight in our examples. The finite-horizon comparison is therefore computed. In two examples, one with the
+parameters of Korinek and Suh's own illustration, we compute the optimal-saving path for each constant rate and
+the rate that maximizes the cumulative wage, the discounted log wage and the average wage growth of a worker over
+$T=10$, 25, 50 and 100 years. Over ten years the best constant rate for workers is well below $a^*$ (16 and 59
+percent of it for the cumulative wage): a high constant rate keeps displacing labor in years in which capital has
+not yet caught up. Over 50 and 100 years the best constant rate is slightly above $a^*$, as the schedule result
+suggests. A higher growth rate of wages, over the horizon or in the long run, need not mean a larger cumulative
+wage: in the first example, over ten years the rate $a^*$, which has the largest long-run growth, gives a smaller
+cumulative wage than $a^*/2$, and a rate 10 percent above $a^*$ gives a larger wage than $a^*$ for 78 years in one
+example and 258 years in the other. In the first example, with Korinek and Suh's parameters, the timing of
+automation matters much more than the choice among constant rates: schedules, found numerically, that automate at
+the largest allowed rate at the start and then stop raise a worker's cumulative wage over 10 years by 9 percent,
+and over 25 years almost twofold, relative to the best constant rate. They automate while capital is abundant
+relative to the automated tasks and then let capital catch up. Because automation stops, the wage is bounded in
+the long run: in this example what is best over a few decades is far from what is best in the limit. These
+finite-horizon statements are computed for the two examples, not proved.
+
+\paragraph{Related work.}
+The task structure is that of Zeira (1998), as used by Acemoglu and Restrepo (2018, 2022) for automation and the
+labor share, and the reduced form and the automation process are those of Korinek and Suh (2024). Aghion, Jones
+and Jones (2019) show that automating a constant fraction of the remaining tasks acts like labor-augmenting
+technical change, with a fixed saving rate; Trammell and Korinek (2023) analyse growth with task automation and a
+fixed saving rate. With optimal saving, Bond and Kremens (2026) study task automation with heterogeneous agents;
+their Appendix C treats the representative-agent case, with elastic labor supply, and finds the threshold and the
+labor share of our Theorem~\ref{thm:longrun}(a) with $\eta=1$ (in their model the preference parameters do not
+enter these formulas), as existence results for equilibria with given asymptotics. In
+Acemoglu and Restrepo (2018) a representative household saves optimally and the labor share can vanish on a
+stable balanced growth path. Jones and Liu (2024) give a framework in which capital-embodied technical change, by
+automation and by better capital, is consistent with balanced growth. Our contribution relative to these is
+mathematical for the long run (global convergence of optimal paths under optimal saving, the exact order of the
+wage at $a^*$, the ceiling and integral bound, and the result on schedules) and economic for finite horizons (the
+best automation speed for workers over a decade differs from the long-run one).
+
+A second line of work asks whether automation should be taxed or slowed. Guerreiro, Rebelo and Teles (2022)
+derive optimal taxes on robots when routine workers cannot change occupation; Costinot and Werning (2023) give
+sufficient-statistic formulas for optimal regulation of technology; Beraja and Zorzi (2025) show that automation
+can be inefficiently fast when displaced workers face frictions; Korinek and Stiglitz (2019) discuss redistribution
+when technology displaces labor; Moll, Rachel and Restrepo (2022) show how automation raises the return to wealth
+and inequality. We do not model these frictions or instruments. Our point is narrower: even in a frictionless
+model in which the long-run wage-maximizing speed is known in closed form, it is not the right speed for workers
+over finite horizons, and it is not even the best long-run schedule.
+
+\paragraph{Plan.}
+Section~\ref{sec:model} states the model. Section~\ref{sec:longrun} gives the long-run results and
+Section~\ref{sec:finite} the finite-horizon results. Section~\ref{sec:limits} states the limits.
+Section~\ref{sec:proofs} and Appendix~\ref{app:existence} contain the proofs.
+
+\section{Model}\label{sec:model}
+
+\paragraph{Technology.}
+Time is continuous and labor $L>0$ is constant. There is a unit measure of tasks. At date $t$ a measure
+$\Phi_t=1-\gamma_t$ of tasks is automated: these can be done by capital or by labor, one for one. The other
+$\gamma_t$ tasks need labor. Output is a CES aggregate of task outputs $y_i$,
+\[
+Y=A\Big(\int_0^1 y_i^{(\sigma-1)/\sigma}di\Big)^{\sigma/(\sigma-1)},\qquad 0<\sigma<1,
+\]
+where $y_i=k_i+l_i$ in automated tasks and $y_i=l_i$ in the others, and capital $K$ and labor $L$ are allocated to
+maximize output. Lemma~\ref{lem:alloc} below shows that
+\begin{equation}\label{eq:Y}
+Y_t=A\Big(\Phi_t^{1/\sigma}K_t^{(\sigma-1)/\sigma}+\gamma_t^{1/\sigma}L^{(\sigma-1)/\sigma}\Big)^{\sigma/(\sigma-1)}
+\ \text{ if } \gamma_tK_t>\Phi_tL,\qquad Y_t=A(K_t+L)\ \text{ if } \gamma_tK_t\le\Phi_tL .
+\end{equation}
+This is the reduced form of Korinek and Suh (2024). In region 1 ($\gamma K>\Phi L$, ``labor scarce'') capital does
+all automated tasks and labor all the others; in region 2 (``capital scarce'') labor also does some automated
+tasks. Factor prices are $R=\partial Y/\partial K$ and $w=\partial Y/\partial L$; in region 2, $R=w=A$, and $R$ is
+continuous across the boundary. The labor share is $LS=wL/Y$.
+
+\paragraph{Automation.}
+The share of unautomated tasks is $\gamma_t=\gamma_0\exp(-\int_0^ta_s\,ds)$ with $\gamma_0\in(0,1)$ and a
+continuous hazard $a_t\ge0$; the benchmark is a constant hazard $a$, a constant fraction of the remaining tasks
+automated per year. In Korinek and Suh, $a=\lambda g$ is the Pareto tail of task complexity times the growth rate
+of the automation frontier. Until Section~\ref{sec:finite} automation is free, as in their model; it is a policy
+or a technological parameter, and we ask which value of it is best for wages.
+
+\paragraph{Saving.}
+A representative household owns the capital, supplies $L$ inelastically and solves
+\[
+\max\int_0^\infty e^{-\rho t}\frac{C_t^{1-\eta}}{1-\eta}\,dt\quad\text{s.t.}\quad
+\dot K_t=Y_t-\delta K_t-C_t,\ K_t\ge0,\ C_t\ge0,
+\]
+with logarithmic utility at $\eta=1$. A ``worker'' below is someone who earns the equilibrium wage $w_t$ and owns
+no capital; the wage is the object of interest, and the household's choices determine it.
+
+\paragraph{Assumptions.}
+(A1) $\sigma\in(0,1)$, $\delta\ge0$, $\rho>0$, $A>\rho+\delta$. (A2) $\rho>(1-\eta)(A-\delta)$. (A3) $K_0>0$.
+Assumption (A2) makes utility finite in the $AK$ economy; it is equivalent to $\cbar>0$ below.
+
+\paragraph{Notation.}
+\begin{gather*}
+\theta=\frac{1-\sigma}{\sigma},\quad G=\frac{A-\rho-\delta}{\eta},\quad a^*=(1-\sigma)G,\quad \cbar=A-\delta-G,\quad
+\beta=\frac{\rho+\delta}{\eta},\\
+g^*=\frac{a}{1-\sigma},\quad R^*=\rho+\delta+\eta g^*,
+\end{gather*}
+where $g^*$ and $R^*$ refer to a constant hazard $a$;
+$c=C/K$, $Z=K+AL/(A-\delta)$ (capital plus a lower bound on the value of labor income, see
+Lemma~\ref{lem:prices}), $p=C/Z$, $z=\gamma K/(\Phi L)$ and
+\[
+x=\gamma^{1/\sigma}\Phi^{-\theta}(K/L)^{\theta}=\gamma z^{\theta}.
+\]
+Region 1 holds exactly when $z>1$, that is, when $x>\gamma$. In region 1 output is a CES function of capital,
+with weight $\Phi_t\to1$, and of effective labor $\gamma_t^{-1/(1-\sigma)}L$, which grows at rate $g^*$ when $a$ is
+constant: automation acts as labor-augmenting technical change at rate $g^*$ (Aghion, Jones and Jones 2019). In
+region 1,
+\begin{equation}\label{eq:region1}
+\frac{Y}{K}=f_t(x)=\frac{A}{\Phi}(\Phi+x)^{-\sigma/(1-\sigma)},\qquad R=r_t(x)=A(\Phi+x)^{-1/(1-\sigma)},\qquad
+LS=\frac{x}{\Phi+x},
+\end{equation}
+and the wage satisfies the identity
+\begin{equation}\label{eq:wageshare}
+\gamma_tw_t^{1-\sigma}=A^{1-\sigma}LS_t .
+\end{equation}
+As $\gamma_t\to0$, $f_t$ and $r_t$ converge uniformly on $x\ge0$ to $y(x)=A(1+x)^{-\sigma/(1-\sigma)}$ and
+$r(x)=A(1+x)^{-1/(1-\sigma)}$. Along an optimal path (Proposition~\ref{prop:existence}), in region 1,
+\begin{equation}\label{eq:dynamics}
+\frac{\dot x}{x}=-\theta\frac{a_t}{1-\sigma}-\frac{\theta a_t\gamma}{\Phi}+\theta\Big(\frac{Y}{K}-\delta-c\Big),\qquad
+\frac{\dot c}{c}=\frac{R-\rho-\delta}{\eta}-\frac{Y}{K}+\delta+c .
+\end{equation}
+The $x$ equation also holds in region 2, with $Y/K=A(1+L/K)$. For a constant hazard we write
+$\varphi(x)=y(x)-\delta-g^*$ and $\psi(x)=y(x)-\delta-(r(x)-\rho-\delta)/\eta$ for the limiting nullclines of $x$
+and $c$; note $\psi(0)=\cbar$.
+
+\begin{proposition}[existence and optimality conditions]\label{prop:existence}
+Under (A1)--(A3), for every continuous path $\gamma_t\in(0,1)$ the household's problem has a solution with finite
+value. Along any solution $K_t>0$ and $C_t>0$ for all $t$, $C$ is continuous,
+$\dot C_t/C_t=(R_t-\rho-\delta)/\eta$, and $e^{-\rho t}C_t^{-\eta}K_t\to0$.
+\end{proposition}
+
+\section{The long run}\label{sec:longrun}
+
+\begin{theorem}[long-run behavior with optimal saving]\label{thm:longrun}
+Let (A1)--(A3) hold and the hazard be a constant $a>0$. Growth rates below are limits of $d\log X/dt$ for $C$ and
+$K$ and of $(1/t)\log X_t$ for $Y$ and $w$.
+\begin{enumerate}
+\item[(a)] \emph{Slow automation, $a<a^*$ (that is, $g^*<G$).} The economy is in region 1 eventually and $(x,c)$
+converges to the unique interior steady state $(x^*,c^*)$ with $1+x^*=(A/R^*)^{1-\sigma}$ and
+$c^*=A(R^*/A)^{\sigma}-\delta-g^*$. Hence $R_t\to R^*$,
+\[
+LS_t\to LS^*=1-\Big(\frac{R^*}{A}\Big)^{1-\sigma}>0,
+\]
+and $C$, $K$, $Y$ and $w$ all grow at rate $g^*=a/(1-\sigma)$.
+\item[(b)] \emph{Fast automation, $a>a^*$.} $x\to0$, $R\to A$, $C/K\to\cbar$, $Y/K\to A$, $LS\to0$, and $C$, $K$
+and $Y$ grow at rate $G$. If $a<G$, the economy is in region 1 eventually and the wage grows at $(G-a)/\sigma$. If
+$a=G$, the wage has growth rate 0. If $a>G$, the economy is in region 2 eventually, $w=A$ from then on, and
+consumption follows the $AK$ rule $C=\cbar\,(K+AL/(A-\delta))$ exactly.
+\item[(c)] \emph{The critical rate, $a=a^*$.} $x\to0$, $R\to A$, $C/K\to\cbar$, $LS\to0$, the economy is in region 1
+eventually, and $C$, $K$, $Y$ and $w$ grow at rate $G$. More precisely, with $B=A/(\sigma\eta)$,
+\[
+t\,LS_t\to\frac1B,\qquad w_t=A\,(\gamma_0Bt)^{-1/(1-\sigma)}e^{Gt}\,(1+o(1)),
+\]
+whatever $K_0$.
+\item[(d)] \emph{Low risk aversion.} If $\eta\le1$, then $C_t\ge\cbar\,(K_t+AL/(A-\delta))$ at every date, for every
+continuous automation path $\gamma_t\in(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+So the classification by Korinek and Suh survives optimal saving with the same thresholds. Only the labor share in
+the slow regime changes: with a fixed saving rate the limit share depends on that rate, here on $R^*$. Convergence is global, but it can be slow: at $a^*$ the labor share vanishes only like $1/t$.
+
+\begin{remark}[the labor share in Korinek and Suh's intermediate case]
+In the March 2024 version of Korinek and Suh (2024), Proposition 7 states that in the intermediate case
+$(1-\sigma)G<a\le G$ the labor share converges to one. By the growth rates given in the same proposition, output grows at rate $G$ and the wage at $(G-a)/\sigma$,
+which is below $G$ exactly when $a>(1-\sigma)G$; so the labor share converges to zero, with their fixed saving rate
+as with optimal saving (Theorem~\ref{thm:longrun}(b)).
+\end{remark}
+
+\medskip
+Now fix $K_0$ and $\gamma_0$. Let $w_t(a)$ be the wage on the optimal path with constant hazard $a$,
+$\Gamma(a)=\lim_t(1/t)\log w_t(a)$ its long-run growth rate and $V(a)$ the value of the representative household.
+
+\begin{theorem}[the wage-maximizing constant rate]\label{thm:tent}
+Under (A1)--(A3):
+\begin{enumerate}
+\item[(i)] $\Gamma(a)=a/(1-\sigma)$ for $0\le a\le a^*$, $\Gamma(a)=(G-a)/\sigma$ for $a^*\le a\le G$ and $\Gamma(a)=0$
+for $a\ge G$. So $\Gamma$ has the unique maximum $\Gamma(a^*)=G$, and $w_t(a^*)/w_t(a)\to\infty$ exponentially for
+every $a\neq a^*$. In particular, for every $a\ne a^*$ there is $T(a)$ such that
+$\int_0^Tw_t(a^*)dt>\int_0^Tw_t(a)dt$ for all $T\ge T(a)$.
+\item[(ii)] $a^*$ is the slowest rate at which the labor share vanishes: for $0<a<a^*$, $LS_t\to
+1-((\rho+\delta+\eta a/(1-\sigma))/A)^{1-\sigma}$, which is strictly decreasing in $a$ and tends to 0 as $a\to a^*$;
+for $a\ge a^*$, $LS_t\to0$.
+\item[(iii)] $V$ is nondecreasing, and $V(a)<V(a')$ whenever $0<a<a'$ and $a<G$. So every $a>a^*$ is better than $a^*$
+for the household and, by (i), eventually worse for the worker by an unbounded factor.
+\item[(iv)] For a worker who discounts at rate $\rho_w$ and consumes the wage,
+$\rho_w^2\int_0^\infty e^{-\rho_wt}\log w_t(a)\,dt\to\Gamma(a)$ as $\rho_w\to0$; so a patient enough worker prefers
+$a^*$ to any given $a\ne a^*$.
+\end{enumerate}
+\end{theorem}
+
+The tent shape of $\Gamma$ is Korinek and Suh's Proposition 12 with optimal in place of fixed saving; parts (iii)
+and (iv) state who gains. The next result explains the peak and holds for every automation path.
+
+\begin{theorem}[a ceiling on wages]\label{thm:bounds}
+Let (A1)--(A3) hold and $\gamma_t\in(0,1)$ be any continuous automation path, with the optimal saving path.
+\begin{enumerate}
+\item[(i)] At every date
+\[
+w_t\le A\max\Big\{1,\ \min\Big[\gamma_t^{-1/(1-\sigma)},\ \Big(\frac{\gamma_t(K_t+L)}{L}\Big)^{1/\sigma}\Big]\Big\}.
+\]
+\item[(ii)] If $\eta\le1$, then $K_t+L\le Z_0e^{Gt}$ with $Z_0=K_0+AL/(A-\delta)$. Hence, with $K_t+L$ replaced by this bound, the two terms of the
+minimum in (i) are equal when $-\log\gamma_t=(1-\sigma)(Gt+\log(Z_0/L))$, $w_t\le (A/L)Z_0e^{Gt}$, and
+\[
+\int_0^\infty e^{-Gt}w_t\,dt\le\frac{\eta(A+\beta)(K_0+L)}{\cbar L}+\frac AG .
+\]
+\item[(iii)] If $\eta\le1$ and at two dates $t_1<t_2$ the wage satisfies $w_t>A$ and $w_t\ge
+e^{-\xi}(A/L)Z_0e^{Gt}$ with $\xi\ge0$, then the average hazard $\log(\gamma_{t_1}/\gamma_{t_2})/(t_2-t_1)$ is within
+$\xi/(t_2-t_1)$ of $a^*$.
+\item[(iv)] If $\eta\le1$, the order $e^{Gt}$ in (ii) cannot be improved: there is a continuous path $\gamma_t\to0$ along which
+$w_t\ge me^{Gt}$ for some $m>0$ at all large integer dates.
+\end{enumerate}
+\end{theorem}
+
+The first term of the minimum in (i) is the cap from the scarcity of unautomated tasks: in region 1 the wage is
+this cap times $LS^{1/(1-\sigma)}$, by \eqref{eq:wageshare}. The second is the cap from the scarcity of capital:
+without enough capital for the automated tasks, labor is crowded into the unautomated ones. With $\eta\le1$ capital
+grows at most at rate $G$, so the two caps meet on a path along which $\gamma$ falls at rate $(1-\sigma)G=a^*$. This
+is why $a^*$ depends on patience and on intertemporal substitution as much as on technology. Part (iii) says that a
+wage close to the ceiling at two dates forces the average automation rate between them to be close to $a^*$.
+Part (iv) uses a path that briefly reverses automation at integer dates; no path stays near the ceiling, because
+the integral bound in (ii) forbids it. A wage above $A$ needs a return on capital below $A$, since $(w-A)L\le(A-R)K$,
+and each such shortfall lowers consumption, and so capital, permanently relative to $e^{Gt}$. At $a^*$ the
+shortfalls add up to a multiple of $\log t$, which is why the wage lags $e^{Gt}$ by $t^{-1/(1-\sigma)}$.
+
+This suggests that the best schedule for long-run wages approaches $a^*$ from above, fast enough to keep capital
+growing at nearly $G$ but slowly enough to keep the shortfalls summable.
+
+\begin{theorem}[time-varying schedules]\label{thm:schedules}
+Let (A1)--(A3) hold, and let $a_t=a^*+\sigma h_t$ with $h$ continuous, $h\ge0$, $h_t\to0$, and $H_t=\int_0^th_s\,ds$.
+\begin{enumerate}
+\item[(i)] If $\int_0^\infty e^{-H_t}dt<\infty$, then for any $\eta>0$ the optimal path ends in region 1 and
+$w_te^{H_t-Gt}$ converges to a positive limit. For $h_t=p/(t_0+t)$ with $t_0>0$ and $1<p<1/(1-\sigma)$, the wage
+exceeds the wage under constant $a^*$ by a factor that grows like $t^{1/(1-\sigma)-p}$.
+\item[(ii)] No schedule as in (i) is best: for each one there is $h'$ with $h/2\le h'\le h$, satisfying the
+conditions of (i), whose wage is larger by a factor that tends to infinity.
+\item[(iii)] If $\eta\le1$ and $\int_0^\infty e^{-H_t}dt=\infty$, no continuous automation path gives
+$w_t\ge me^{Gt-H_t}$ with $m>0$ at all large dates.
+\end{enumerate}
+\end{theorem}
+
+For example $H_t=\log(e+t)-1+2\log\log(e+t)$ has $h\ge0$, $h\to0$ and $\int e^{-H}<\infty$, so the wage is of order
+$e^{Gt}/(t(\log t)^2)$, while for $\eta\le1$ no path has $w_t\ge me^{Gt}/(t\log t)$ at all late dates. Between
+these the precise frontier is not determined.
+
+\section{Finite horizons}\label{sec:finite}
+
+The results so far concern limits. A policy that cares about workers over the next decades needs more. We first
+give a ceiling that holds over any horizon, with any saving rule and with costly adoption, and then compute
+examples.
+
+\begin{proposition}[a finite-horizon ceiling]\label{prop:finite}
+Let output be given by \eqref{eq:Y} for a continuous path $\gamma_t\in(0,1)$, let $C_t\ge0$ and an adoption cost
+$D_t\ge0$ be paid out of output, $\dot K=Y-\delta K-C-D$, $K\ge0$, and suppose $A>\delta$. Put $\bar r=A-\delta$,
+$Z_t=K_t+AL/\bar r$, $\Lambda_t=\log(Z_0/L)+\bar rt$ and $s_t=-\log\gamma_t$. Then $K_t+L\le Z_0e^{\bar rt}$ and
+\[
+\log\frac{w_t}{A}\le \max\{0,\Lambda_t-d(s_t,t)\},\qquad
+d(s,t)=\max\Big\{0,\ \frac{(1-\sigma)\Lambda_t-s}{1-\sigma},\ \frac{s-(1-\sigma)\Lambda_t}{\sigma}\Big\}.
+\]
+If at two dates $t_1<t_2$ the wage satisfies $w_t>A$ and $\log(w_t/A)\ge \Lambda_t-\xi$, the average hazard between them is
+within $\xi/(t_2-t_1)$ of $(1-\sigma)\bar r$. If adoption costs $D_t=\kappa a_t^2/2$ and the total cost
+$\int_0^TD_t\,dt$ is at most $\mathcal B$, then $s_t-s_0\le\sqrt{2\mathcal Bt/\kappa}$ for $t\le T$.
+\end{proposition}
+
+The bound uses only resources: it holds for any investment rule and with any nonnegative adoption cost, so it covers
+costly adoption and endogenous investment. Its price is looseness. In the examples below the welfare of a worker
+under the best constant rate is far below what the ceiling allows (Table~\ref{tab:bounds}), because the ceiling lets
+capital grow at rate $A-\delta$. It is therefore a check on what no policy can do, not a guide to what is best. The
+finite-horizon answer has to be computed.
+
+\paragraph{Examples.}
+We use two parameter sets. The first is the illustration of Korinek and Suh (2024, Table 2): $A=0.5$, $\rho=0.04$,
+$\delta=0.1$, $\eta=2$, $\sigma=0.5$, $L=1$, an initial share of automated tasks of 0.608 ($\gamma_0=0.392$) and
+$K_0=4.6$, so that $G=0.18$ and $a^*=0.09$. The second has slower growth and logarithmic utility: $A=0.15$,
+$\rho=0.02$, $\delta=0.05$, $\eta=1$, $\sigma=0.5$, $L=1$, $\gamma_0=0.3$ and $K_0=14/3$ (so that $z_0=2$), with
+$G=0.08$ and $a^*=0.04$. These are examples, not calibrations: annual hazards of 9 percent of the remaining tasks
+are an illustration of rapid automation. For each constant hazard on a grid from 0 to $1.5G$ (61 values), the
+optimal-saving path is computed as a boundary-value problem with the ratio $C/K$ at a distant date set to its limit
+from Theorem~\ref{thm:longrun}; initial consumption agrees with a second method, bisection on it, to about $10^{-12}$
+(Section~\ref{sec:howdone}). For a worker who earns the wage we compute, over $T$ years, the cumulative wage
+$W_T=\int_0^Tw_t\,dt$, the discounted log wage $U_T=\int_0^Te^{-\rho_wt}\log w_t\,dt$ with $\rho_w=0.04$, and the
+average wage growth $\log(w_T/w_0)/T$. The maximizers are refined by golden-section search.
+
+\begin{table}[t]
+\centering
+\caption{Constant automation rates that are best for a worker over $T$ years, as a multiple of $a^*$}
+\label{tab:best}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & Criterion & $T=10$ & $T=25$ & $T=50$ & $T=100$\\
+\midrule
+Example 1 & cumulative wage $W_T$ & 0.59 & 0.95 & 1.06 & 1.04\\
+($a^*=0.09$) & \quad gain over $a^*$ (\%) & 2.3 & 0.2 & 1.6 & 3.9\\
+ & discounted log wage $U_T$ & 0.56 & 0.89 & 1.01 & 1.03\\
+ & \quad gain over $a^*$, consumption equivalent (\%) & 2.3 & 0.6 & 0.01 & 0.3\\
+ & average wage growth & 0.76 & 1.01 & 1.06 & 1.04\\
+\midrule
+Example 2 & cumulative wage $W_T$ & 0.16 & 1.00 & 1.10 & 1.12\\
+($a^*=0.04$) & \quad gain over $a^*$ (\%) & 0.8 & 0.0 & 0.8 & 5.6\\
+ & discounted log wage $U_T$ & 0.07 & 0.96 & 1.06 & 1.09\\
+ & \quad gain over $a^*$, consumption equivalent (\%) & 0.9 & 0.02 & 0.1 & 0.6\\
+ & average wage growth & 0.75 & 1.06 & 1.12 & 1.11\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\textwidth}{\footnotesize Example 1: Korinek and Suh (2024, Table 2) parameters; Example 2: $A=0.15$,
+$\rho=0.02$, $\delta=0.05$, $\eta=1$, $\sigma=0.5$, $\gamma_0=0.3$, $K_0=14/3$. The consumption equivalent is the
+constant percentage increase in the wage over $[0,T]$ that makes the worker under $a^*$ as well off as under the
+best constant rate. Saved output: \texttt{results/finite\_horizon\_base.out} and
+\texttt{results/finite\_horizon\_alt.out}.}
+\end{table}
+
+Table~\ref{tab:best} shows three things. First, over ten years the best constant rate for workers is well below
+$a^*$: 59 and 16 percent of it for the cumulative wage. Faster automation lowers the wage at given capital, by
+displacing labor from the newly automated tasks, and raises it only later, as the higher return on capital raises
+saving and capital is accumulated; a constant rate cannot separate the two, and the schedules below show that the
+timing matters more than the rate. Second, over 50 and 100 years the best constant rate is a few percent above
+$a^*$, in line with Theorem~\ref{thm:schedules}: a rate above $a^*$ keeps capital growing near rate $G$ while it
+lowers the cumulative shortfall in the return on capital. Third, the gains from moving away from $a^*$ are small
+at intermediate horizons, where the best rate is close to $a^*$, and of a few percent at short and long ones.
+
+\begin{table}[t]
+\centering
+\caption{Example 1: wages under four constant rates}
+\label{tab:paths}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rate & $W_{10}$ & $W_{25}$ & $W_{50}$ & growth, 10 years (\%) & long-run growth (\%) & $LS_{25}$\\
+\midrule
+$0$ & 14.50 & 36.85 & 74.27 & 0.52 & 0 & 0.68\\
+$0.5a^*$ & 15.18 & 53.49 & 283.67 & 2.22 & 9 & 0.35\\
+$a^*$ & 14.85 & 61.67 & 787.29 & 2.25 & 18 & 0.14\\
+$1.5a^*$ & 13.53 & 47.32 & 331.90 & 0.46 & 9 & 0.04\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\textwidth}{\footnotesize $W_T=\int_0^Tw_t\,dt$ with $w_0=1.403$; growth over ten years is
+$\log(w_{10}/w_0)/10$; long-run growth is $\Gamma(a)$ from Theorem~\ref{thm:tent}. Saved output:
+\texttt{results/finite\_horizon\_base.out}.}
+\end{table}
+
+\paragraph{Wage growth and the cumulative wage.}
+A higher growth rate of wages, over the horizon or in the long run, need not mean a larger cumulative wage. In
+Example 1 (Table~\ref{tab:paths}) the rate $a^*$ has the largest long-run growth rate, 18 percent, and a higher
+ten-year growth rate than $a^*/2$, yet a smaller cumulative wage over ten years. Over ten years the rate $0.75a^*$
+has a higher average wage growth than $0.5a^*$ (2.45 against 2.22 percent) and a smaller cumulative wage (15.14
+against 15.18); in Example 2 over ten years the rate $0.75a^*$ has average wage growth of 1.58 percent against 1.34
+percent with no automation at all, and a smaller cumulative wage (3.82 against 3.83). Growth over the horizon
+weighs the last date; the cumulative wage weighs every date, and early dates are those at which faster automation
+hurts.
+
+\paragraph{How long the long-run ranking takes.}
+By Theorem~\ref{thm:tent}(i), every rate $a\ne a^*$ eventually gives a smaller wage and a smaller cumulative wage
+than $a^*$. The date at which this happens is not uniform in $a$. Table~\ref{tab:cross} gives, for rates near
+$a^*$, the last date at which $w_t(a)>w_t(a^*)$ and the last horizon at which $W_T(a)>W_T(a^*)$. Slower rates
+than $a^*$ lose within 10 to 25 years: they win only early, before capital responds. A rate 10 percent above $a^*$
+gives a larger wage for 78 years in Example 1 and for 258 years in Example 2, where growth is slower; rates 25 and
+50 percent above $a^*$ never give a larger wage. So the region in which the long-run ranking is a poor guide lies
+mostly just above $a^*$, which is where the schedules of Theorem~\ref{thm:schedules} also lie.
+
+\begin{table}[t]
+\centering
+\caption{Last date (years) at which a constant rate $a$ beats $a^*$}
+\label{tab:cross}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{$a/a^*$}\\
+ & 0.5 & 0.75 & 0.9 & 1.1 & 1.25 & 1.5\\
+\midrule
+Example 1, wage & 9.8 & 13.9 & 18.2 & 78.1 & never & never\\
+Example 1, cumulative wage & 14.2 & 19.6 & 24.8 & 83.8 & never & never\\
+Example 2, wage & 10.1 & 12.1 & 14.4 & 258.2 & never & never\\
+Example 2, cumulative wage & 15.1 & 17.9 & 21.2 & 271.8 & never & never\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\textwidth}{\footnotesize ``never'': $a$ never beats $a^*$ after date 0. Dates searched up to 3,000
+years on a grid of 0.05 years. Saved output: \texttt{results/crossings.out}.}
+\end{table}
+
+\paragraph{Time-varying schedules.}
+Constant rates are a narrow class. We choose the five rates of a schedule that is constant on each fifth of the
+horizon (the last rate continues after $T$), each between 0 and 0.2 (somewhat above $G=0.18$), to maximize $W_T$ or
+$U_T$ in Example 1, by the Nelder--Mead method starting from the best constant rate. Table~\ref{tab:sched} reports
+the result.
+
+\begin{table}[t]
+\centering
+\caption{Example 1: five-piece schedules against the best constant rate}
+\label{tab:sched}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Horizon, criterion & best constant rate & schedule (rates on each fifth of the horizon) & gain\\
+\midrule
+$T=10$, $W_T$ & 0.053 & 0.200, 0.025, 0, 0, 0 & 8.8\\
+$T=10$, $U_T$ & 0.051 & 0.200, 0, 0, 0, 0 & 5.8\\
+$T=25$, $W_T$ & 0.086 & 0.200, 0.200, 0, 0, 0 & 91.6\\
+$T=25$, $U_T$ & 0.080 & 0.200, 0.057, 0, 0, 0 & 20.9\\
+$T=50$, $W_T$ & 0.095 & 0.200, 0.200, 0.029, 0, 0 & 751\\
+$T=50$, $U_T$ & 0.091 & 0.179, 0.047, 0.064, 0, 0 & 31.4\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\textwidth}{\footnotesize The gain is in percent of the cumulative wage for $W_T$ and a
+consumption equivalent for $U_T$. The schedules are local optima found numerically, not certified global optima.
+Saved output: \texttt{results/schedules\_base.out}.}
+\end{table}
+
+The best schedules are the opposite of slow-then-fast. In five of the six cases they automate at the upper bound
+at the start and then stop; the sixth ($T=50$, $U_T$) also concentrates automation in the early years and stops
+after 30 years.
+The gains are large, much larger than those from choosing among constant rates: 9 percent of the cumulative wage
+over ten years, a factor of almost two over 25 years and of 8.5 over 50 years; in consumption equivalents for the
+discounted log wage, 6, 21 and 31 percent. A likely reason is the ceiling of Theorem~\ref{thm:bounds}: the wage is
+largest when automation has gone as far as capital can support, and in Example 1 initial capital is abundant
+relative to the automated tasks ($\gamma_0K_0/(\Phi_0L)=3.0$). Automating early moves the economy towards that
+point at once; after that, capital accumulates and the wage rises, but it stays below the cap $A\gamma_T^{-1/(1-\sigma)}$ of the
+scarcity of unautomated tasks (Theorem~\ref{thm:bounds}(i)). Over 25 years the schedule that maximizes $W_T$
+automates about as many tasks in total as the best constant rate ($\gamma_{25}=0.053$ against 0.046), but in the first ten
+years. Because automation then stops, the wage is bounded after $T$ (Theorem~\ref{thm:bounds}(i)), whereas under any
+constant rate strictly between 0 and $G$ it grows without bound; the schedules that are best over a few decades are thus among the worst in the limit. The upper bound 0.2 binds in five of the six schedules, so the unrestricted optimum would automate even faster at the start; the schedules are local
+optima within a coarse class, and the worker in this comparison owns no capital.
+
+\paragraph{The long-run schedule.}
+In Example 1 the schedule $a_t=a^*+\sigma p/(1+t)$ with $p=1.2$ of Theorem~\ref{thm:schedules}(i) gives a lower wage
+than constant $a^*$ in the first years and a higher one after 42.6 years; the ratio of the two wages is 1.19 at 50 years, 2.49 at 100, 9.34 at 500 and 15.5 at 1,000
+years. From 500 to 1,000 years it rises by a factor of 1.66, against $2^{0.8}=1.74$ for the rate $t^{1/(1-\sigma)-p}
+=t^{0.8}$ of the theorem, which holds only in the limit (saved output \texttt{results/schedules\_base.out}).
+
+\begin{table}[t]
+\centering
+\caption{Worker welfare under the best constant rate against ceilings valid for every automation path}
+\label{tab:bounds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $T=10$ & $T=25$ & $T=50$\\
+\midrule
+Example 1: $U_T$ at the best constant rate & 3.36 & 11.02 & 27.28\\
+\quad ceiling of Proposition~\ref{prop:finite} & 24.23 & 83.02 & 171.70\\
+Example 2: $U_T$ at the best constant rate & $-7.94$ & $-13.45$ & $-14.30$\\
+\quad ceiling of Proposition~\ref{prop:finite} & 3.20 & 15.28 & 35.44\\
+\quad ceiling with optimal saving ($\eta\le1$, Theorem~\ref{thm:bounds}) & 2.44 & 11.98 & 28.01\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\textwidth}{\footnotesize $U_T=\int_0^Te^{-0.04t}\log w_t\,dt$. The ceilings are
+$\int_0^Te^{-0.04t}[\log A+\log(Z_0/L)+\bar rt]\,dt$ with $\bar r=A-\delta$ (Proposition~\ref{prop:finite}) or $\bar r=G$
+(Theorem~\ref{thm:bounds}(ii)). Saved output: \texttt{results/bounds.out}.}
+\end{table}
+
+\paragraph{Owners and workers.}
+By Theorem~\ref{thm:tent}(iii), faster automation never hurts the representative household, which owns the capital
+and earns the wage, and helps it strictly below $G$. In Example 1 the household's value rises with the rate over the whole grid (saved output
+\texttt{results/schedules\_base.out}). A policy that slows automation to raise the cumulative wage of workers
+without capital therefore lowers the welfare of capital owners, and a worker who owned a share of the capital would
+rank rates differently. We do not model transfers between the two groups.
+
+\section{Limits}\label{sec:limits}
+
+The model is the reduced form of Korinek and Suh (2024): constant labor and productivity, an exogenous automation
+hazard, no new tasks, a representative household that owns all capital, and a worker who earns the wage but is
+otherwise outside the model. Automation is free in the theorems; only Proposition~\ref{prop:finite} allows an
+adoption cost, and it gives a ceiling, not an optimum. The long-run results are limits, and convergence is slow:
+a rate slightly above $a^*$ can beat $a^*$ for decades or centuries (Table~\ref{tab:cross}), and at $a^*$ the labor share falls only
+like $1/t$. The upper bounds of Theorems~\ref{thm:bounds} and \ref{thm:schedules}(iii) need $\eta\le1$, and
+Theorem~\ref{thm:schedules} treats only schedules that approach $a^*$ from above; between the orders $e^{Gt}/(t(\log
+t)^2)$ and $e^{Gt}/(t\log t)$ the best attainable order is not determined. The worker's discounted welfare is
+ranked analytically only in the limit of patience. The finite-horizon results are computed for two examples;
+they are numerical solutions of the optimal-saving problem, checked against a second
+method, but the maximizers over constant rates are found on a grid refined by golden-section search, and the schedules are local optima in a class of five-piece schedules with rates in $[0,0.2]$, whose upper bound binds; the best unrestricted schedule is not computed. The proof of Theorem~\ref{thm:longrun}(a) rests on published theorems on
+asymptotically autonomous and planar flows, whose hypotheses are checked but which are not reproved.
+
+\section{Proofs}\label{sec:proofs}
+
+\subsection{Technology}
+
+\begin{lemma}[allocation]\label{lem:alloc}
+For given $K,L>0$ and $\Phi\in(0,1)$, the largest output from allocating capital and labor over tasks is
+\eqref{eq:Y}. It is nondecreasing in $\Phi$, and strictly increasing in $\Phi$ at any $\Phi$ for which $\gamma
+K>\Phi L$.
+\end{lemma}
+
+\begin{proof}
+The aggregator is symmetric and, as $\sigma<1$, the map $y\mapsto y^{(\sigma-1)/\sigma}$ is convex and decreasing, so
+for any feasible allocation, replacing the outputs of the automated tasks by their mean and those of the
+unautomated tasks by their mean does not lower output (Jensen's inequality). So suppose automated tasks produce
+$y_1=(K+\ell)/\Phi$ each and unautomated ones $y_2=(L-\ell)/\gamma$, where $\ell\in[0,L]$ is the labor used in
+automated tasks. Output is a decreasing function of $\Phi y_1^{(\sigma-1)/\sigma}+\gamma y_2^{(\sigma-1)/\sigma}$,
+which is convex in $\ell$ with derivative $\frac{\sigma-1}{\sigma}(y_1^{-1/\sigma}-y_2^{-1/\sigma})$. If
+$K/\Phi\ge L/\gamma$ the derivative is nonnegative at $\ell=0$ and the optimum is $\ell=0$; this gives the first
+formula. Otherwise the optimum equalizes $y_1=y_2=K+L$, giving $A(K+L)$. The two formulas agree on the boundary
+$\gamma K=\Phi L$. A larger $\Phi$ keeps every allocation feasible, so output is nondecreasing in $\Phi$. When
+$\gamma K>\Phi L$, with $q=(\sigma-1)/\sigma<0$,
+\[
+\frac{\partial}{\partial\Phi}\Big(\Phi^{1/\sigma}K^{q}+(1-\Phi)^{1/\sigma}L^{q}\Big)=\frac1\sigma\Big[\Big(\frac
+K\Phi\Big)^{q}-\Big(\frac L\gamma\Big)^{q}\Big]<0,
+\]
+and output, a decreasing function of this sum, strictly increases.
+\end{proof}
+
+\begin{lemma}[prices]\label{lem:prices}
+At every date $R\le A\le w$, $Y\le A(K+L)$, $Y=RK+wL$, and \eqref{eq:wageshare} holds in region 1.
+\end{lemma}
+
+\begin{proof}
+In region 2, $R=w=A$ and $Y=A(K+L)$. In region 1 the unit cost of the CES aggregate equals one:
+$\Phi R^{1-\sigma}+\gamma w^{1-\sigma}=A^{1-\sigma}$, and labor's cost share is $\gamma w^{1-\sigma}/A^{1-\sigma}$,
+which gives \eqref{eq:wageshare}. Since $\Phi+\gamma=1$ and $w>R$ there (the marginal product of labor in the
+unautomated tasks exceeds that of capital because $L/\gamma<K/\Phi$), $R\le A\le w$. $Y/A$ is the power mean, with
+exponent $(\sigma-1)/\sigma<1$ and weights $\Phi,\gamma$, of $K/\Phi$ and $L/\gamma$, so it is at most their
+arithmetic mean $K+L$. Euler's theorem gives $Y=RK+wL$.
+\end{proof}
+
+\subsection{Basic facts along optimal paths}
+
+Proposition~\ref{prop:existence} is proved in Appendix~\ref{app:existence}. The lemmas below hold for every
+continuous $\gamma_t\in(0,1)$.
+
+\begin{lemma}[no explosion]\label{lem:noexp}
+Along an optimal path, $C_t<(A+\beta)(K_t+L)$ for all $t$; so $p_t<A+\beta$.
+\end{lemma}
+
+\begin{proof}
+By the Euler equation and $R>0$, $\dot C/C\ge-\beta$. If $C\ge(A+\beta)(K+L)$ at some date, then, as $\dot K\le
+A(K+L)-C$,
+\[
+\frac d{dt}\big[C-(A+\beta)(K+L)\big]\ge-\beta C-(A+\beta)\big(A(K+L)-C\big)=A\big[C-(A+\beta)(K+L)\big]\ge0,
+\]
+so the inequality persists and $\dot K\le A(K+L)-C\le-\beta(K+L)\le-\beta L<0$. Then $K$ reaches 0 in finite time
+while $C>AL$, which is infeasible (Proposition~\ref{prop:existence}). Since $Z\ge K+L$, $p<A+\beta$.
+\end{proof}
+
+\begin{lemma}[transversality]\label{lem:tv}
+Let $\lambda_t=e^{-\rho t}C_t^{-\eta}$. Then
+\[
+\frac{d}{dt}\log(\lambda_tK_t)=\frac{w_tL}{K_t}-c_t,\qquad
+\frac{d}{dt}\log(\lambda_tZ_t)=\frac L{Z_t}\Big(w_t-\frac{A(R_t-\delta)}{A-\delta}\Big)-p_t\ \ge-p_t .
+\]
+(i) Hence $\int_0^\infty c\,dt=\infty$. (ii) If $R_t\ge\underline R>\delta$ for all large $t$, then also
+$\int_0^\infty p\,dt=\infty$.
+\end{lemma}
+
+\begin{proof}
+Both identities follow from $\dot\lambda/\lambda=\delta-R$ and $\dot K=\dot Z=RK+wL-\delta K-C$; the inequality uses
+$w\ge A\ge A(R-\delta)/(A-\delta)$. (i) Transversality says $\lambda K\to0$, which needs $\int(wL/K-c)=-\infty$,
+hence $\int c=\infty$. (ii) $d\log\lambda/dt\le\delta-\underline R<0$, so $\lambda L\to0$, and with $\lambda K\to0$
+this gives $\lambda Z\to0$, which needs $\int p=\infty$.
+\end{proof}
+
+\begin{lemma}[region 2 is linear]\label{lem:region2}
+While the economy is in region 2, $\dot Z=(A-\delta)Z-C$ and $\dot p=p(p-\cbar)$.
+\end{lemma}
+
+\begin{proof}
+In region 2, $\dot K=A(K+L)-\delta K-C=(A-\delta)Z-C$ and $\dot C/C=(A-\rho-\delta)/\eta=G$, so
+$\dot p/p=G-(A-\delta)+p=p-\cbar$.
+\end{proof}
+
+\begin{lemma}[region 1 bookkeeping]\label{lem:region1}
+Let $a_t$ be bounded and $\gamma_t\to0$. In region 1, $L/K<\gamma/\Phi$; for large $t$, $c<(A+\beta)(1+A\gamma/((A-\delta)\Phi))$ is
+bounded, and $Z/K\to1$, $c-p\to0$ and $d\log(Z/K)/dt\to0$ uniformly over region-1 states. Also
+$\dot c/c=c-\psi_t(x)$ with $\psi_t(x)=f_t(x)-\delta-(r_t(x)-\rho-\delta)/\eta\to\psi(x)$ uniformly. In region 2,
+$Y/K-c=(A-p)+(AL/K)(1-p/(A-\delta))$.
+\end{lemma}
+
+\begin{proof}
+Use $c=pZ/K$ and $Z/K=1+AL/((A-\delta)K)$. In region 1, $x>\gamma$ gives $\Phi+x>1$, so $Y/K=f_t(x)<A/\Phi$, and $c$
+is bounded by Lemma~\ref{lem:noexp}; hence $|\dot K/K|\le A/\Phi+\delta+c$ is bounded uniformly over region-1
+states for large $t$. Then $Z/K-1<A\gamma/((A-\delta)\Phi)\to0$, $c-p=p(Z/K-1)\to0$ because $p<A+\beta$, and
+$d\log(Z/K)/dt=-[(Z/K-1)/(Z/K)]\dot K/K\to0$. Finally $\psi_t\to\psi$ uniformly because $f_t\to y$ and $r_t\to r$
+uniformly. The region-2 identity follows by substitution.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:longrun}(a)}
+
+Let $\bar X$ solve $y(\bar X)=g^*+\delta$; it exists because $g^*<G<A-\delta$, so $g^*+\delta<A=y(0)$. Let
+$\varphi_0=\varphi(0)=A-\delta-g^*$ and $\Delta=\varphi_0-\cbar=G-g^*>0$.
+
+\emph{Step 1 ($x$ bounded above).} For $x\ge\bar X+1/2$ the economy is in region 1 for large $t$ (as $x>\gamma$),
+and $\dot x/x\le\theta(f_t(x)-\delta-g^*)\le\theta(y(\bar X+1/2)-\delta-g^*)/2<0$ for large $t$. So $x\le\bar X+1/2$
+eventually.
+
+\emph{Step 2 ($x$ bounded away from 0).} Fix $\varepsilon\in(0,x^*)$ so small that, by Lemma~\ref{lem:region1} and
+uniform convergence, there are $T$ and the strip $S=\{x\le\varepsilon\}$ such that for $t\ge T$, in both regions,
+$|\dot p/p-(p-\cbar)|\le\Delta/4$ (exactly 0 in region 2 by Lemma~\ref{lem:region2}; in region 1, $\dot p/p=\dot
+C/C-\dot Z/Z$, $R$ and $Y/K$ are within $O(\varepsilon)$ of $A$, and $Z/K\to1$), and $\dot x/x\ge\theta(\varphi_0-p)
+-\theta\Delta/4$ whenever $p\le A-\delta$ (in region 2 by the identity of Lemma~\ref{lem:region1}). Inside $S$
+after $T$: if $p\le\cbar+\Delta/2$ then $\dot x/x\ge\theta\Delta/4>0$; if $p\ge\cbar+\Delta/2$ then $\dot
+p/p\ge\Delta/4$, so $p$ rises and stays above $\cbar+\Delta/2$ while in $S$. As $p<A+\beta$, the path stays in the
+high-$p$ part of $S$ at most $T_2=(4/\Delta)\log((A+\beta)/(\cbar+\Delta/2))$, and in the low-$p$ part $x$ rises at
+rate at least $\theta\Delta/4$; so it leaves $S$ in finite time. Let $x_{lo}=\varepsilon e^{-3\theta(A+\beta)T_2}$
+and enlarge $T$ so that $\gamma_t<x_{lo}$ and $c\le2(A+\beta)$ in region 1 for $t\ge T$. If the path re-enters $S$
+across $x=\varepsilon$ after $T$, then $\dot x\le0$ there, which forces $p>\cbar+\Delta/2$, so it leaves $S$ within
+$T_2$. While $x\ge x_{lo}$ it is in region 1, where $\dot x/x\ge-\theta(g^*+\delta+c)-o(1)\ge-3\theta(A+\beta)$; so
+during the visit $x$ stays above $x_{lo}$ and the path never reaches region 2. Each re-entry starts again from
+$x=\varepsilon$. Hence $x\ge x_{lo}$ eventually, the economy is in region 1 from then on, and $c\le c_{hi}:=2(A+\beta)$.
+
+\emph{Step 3 (limit flow).} After some date the forward orbit $(x_t,c_t)$ lies in the compact set
+$Q=[x_{lo},\bar X+1/2]\times[0,c_{hi}]$ and the economy is in region 1. Write the region-1 dynamics as
+$(\dot x,\dot c)=F_t(x,c)$ and the autonomous limit field as
+\[
+F(x,c)=\Big(\theta x\,(y(x)-\delta-c-g^*),\ c\,\big((r(x)-\rho-\delta)/\eta-y(x)+\delta+c\big)\Big).
+\]
+$F$ is $C^1$ near $Q$ in $\{x>0\}$, and $F_t\to F$ uniformly on $Q$ because $f_t\to y$, $r_t\to r$ and $a\gamma/\Phi\to0$.
+Multiply both fields by a smooth cutoff that equals one near $Q$ and vanishes outside a larger bounded rectangle in
+$\{x>0\}$ (which includes a small band of negative $c$); the modified fields are globally Lipschitz, converge
+uniformly, preserve $c\ge0$ and leave the eventual orbit unchanged. By the results on asymptotically autonomous
+semiflows (Thieme 1992; Mischaikow, Smith and Thieme 1995), the $\omega$-limit set $\Omega$ of $(x_t,c_t)$ is
+nonempty, compact, contained in $Q$, invariant under the limit flow and internally chain transitive for it.
+
+\emph{Step 4 (equilibria of the limit flow in $Q$).} $\varphi-\psi=(r-\rho-\delta)/\eta-g^*$ is strictly decreasing,
+so the nullclines cross once, where $r(x^*)=R^*$; this is below $A$ exactly because $g^*<G$. Then
+$c^*=y(x^*)-\delta-g^*>R^*-\delta-g^*=\rho+(\eta-1)g^*>0$, the last step by (A2) when $\eta<1$ (as $g^*<G$). In log
+coordinates the Jacobian at $E^*=(x^*,c^*)$ has determinant $\theta c^*x^*r'(x^*)/\eta<0$, so $E^*$ is a saddle. On
+$c=0$ the only equilibrium in $Q$ is $E_0=(\bar X,0)$, a stable node: its eigenvalues are $\theta\bar Xy'(\bar X)<0$
+and $(r(\bar X)-\rho-\delta)/\eta-g^*<0$, because $\bar X>x^*$ and $r$ is decreasing. Every orbit on $c=0$ in $Q$
+tends to $E_0$.
+
+\emph{Step 5 ($\Omega=\{E^*\}$).} By Hirsch, Smith and Zhao (2001), a compact,
+invariant, internally chain transitive set that meets the basin of attraction of an asymptotically stable
+equilibrium is that equilibrium. If $\Omega=\{E_0\}$, then $c\to0$ with $\dot c/c$ tending to a negative number, so
+$\int c<\infty$, contradicting Lemma~\ref{lem:tv}(i). So $\Omega$ avoids the basin of $E_0$; in particular $\Omega
+\subset\{c>0\}$, where $E^*$ is the only equilibrium. By the Poincar\'e--Bendixson theorem the $\alpha$- and
+$\omega$-limit sets of an orbit in $\Omega$ are $E^*$, a periodic orbit, or a cycle made of $E^*$ and homoclinic
+loops. A periodic orbit in $\{c>0\}$ would enclose no equilibrium other than the saddle $E^*$, of index $-1$, while
+the indices enclosed by a periodic orbit of a planar $C^1$ flow sum to $+1$ (Perko 2001, Section 3.12); so there is
+none. A homoclinic loop $\Gamma$ at $E^*$ whose open disk $D$ contains no other loop would bound a region in
+$\{c>0\}$ without equilibria or periodic orbits; for a point of $D$ off the stable and unstable manifolds of $E^*$,
+the Poincar\'e--Bendixson theorem in the closure of $D$ makes both its $\alpha$- and $\omega$-limit sets equal to
+$\Gamma$, which is impossible because successive crossings of a transversal segment through a point of $\Gamma$
+other than $E^*$ are monotone along the segment (Perko 2001, Section 3.7). Hence every orbit in $\Omega$ tends to
+$E^*$ in both time directions, and as there is no homoclinic loop, $\Omega=\{E^*\}$.
+
+\emph{Step 6 (consequences).} $(x,c)\to E^*$ gives $R\to R^*$, $\dot C/C\to(R^*-\rho-\delta)/\eta=g^*$, $\dot
+K/K=Y/K-\delta-c\to y(x^*)-\delta-c^*=g^*$, $Y/K\to y(x^*)$, $LS\to x^*/(1+x^*)=1-(R^*/A)^{1-\sigma}$, and, by
+\eqref{eq:wageshare}, $w_t\gamma_t^{1/(1-\sigma)}\to A(LS^*)^{1/(1-\sigma)}$, so the wage grows at $g^*$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:longrun}(b)}
+
+\emph{Step 1 (a squeeze).} Directly from the definitions,
+\begin{equation}\label{eq:squeeze}
+x^{1/\theta}c=\frac{\gamma^{1/(1-\sigma)}}{\Phi}\cdot\frac CL,\qquad
+\frac{d}{dt}\log\big(x^{1/\theta}c\big)=G-\frac{a_t}{1-\sigma}-\frac{A-R}{\eta}-\frac{a_t\gamma}{\Phi},
+\end{equation}
+using $\dot C/C=G-(A-R)/\eta$; this holds in both regions and for any hazard. With $a$ constant and $g^*>G$,
+$x^{1/\theta}c\to0$ exponentially, at rate at least $g^*-G$.
+
+\emph{Step 2 ($x$ bounded above).} If $A\le\delta+g^*$, then $y(x)-\delta-g^*<0$ for all $x>0$, and for every
+$\varepsilon>0$ eventually $\dot x/x\le\theta(y(\varepsilon)-\delta-g^*)/2<0$ in region 1 when $x\ge\varepsilon$,
+while $x\le\gamma<\varepsilon$ in region 2; so $x\to0$ and we go to Step 4. Otherwise $\bar X$ with
+$y(\bar X)=g^*+\delta$ exists, and as in (a), Step 1, $x\le\bar X+\xi$ eventually for any $\xi>0$. Choose $\xi$
+with $\varphi(\bar X+\xi)\ge-(g^*-G)/2$.
+
+\emph{Step 3 ($c$ bounded below, so $x\to0$).} Since $r\le A$, $\psi-\varphi=g^*-(r-\rho-\delta)/\eta\ge g^*-G$, and
+$\varphi\ge-(g^*-G)/2$ on $[0,\bar X+\xi]$, so $\psi\ge\nu:=(g^*-G)/2>0$ there. In region 1, $\dot c/c=c-\psi_t(x)$
+with $\psi_t\to\psi$ uniformly; in region 2, $\dot c/c=G-A(1+L/K)+\delta+c\le c-\cbar$, and $\cbar=\psi(0)\ge\nu$.
+So from some date $T$ on, $\dot c/c\le c-\nu/2$ in both regions. If $c_t<\nu/4$ at some $t\ge T$, then $c$ falls at
+rate at least $\nu/4$ forever, so $\int c<\infty$, contradicting Lemma~\ref{lem:tv}(i). Hence $c\ge\nu/4$ from $T$
+on, and by Step 1, $x^{1/\theta}\le(4/\nu)x^{1/\theta}c\to0$.
+
+\emph{Step 4 ($p\to\cbar$).} With $x\to0$, $R\to A$, so Lemma~\ref{lem:tv}(ii) applies: $\int p=\infty$. By
+Lemmas~\ref{lem:region2} and~\ref{lem:region1}, $\dot p/p=p-\cbar+e_t$ with $e_t\to0$ ($e_t=0$ in region 2; in region
+1 it collects $c-p$, $\cbar-\psi_t(x_t)$ and $d\log(Z/K)/dt$). If $p\ge\cbar+\varepsilon$ at a late date, $p$ grows
+without bound, contradicting Lemma~\ref{lem:noexp}; if $p\le\cbar-\varepsilon$ at a late date, $p$ decays
+exponentially and $\int p<\infty$. So $p\to\cbar$.
+
+\emph{Step 5 (growth and shares).} $\dot Z/Z=(R-\delta)K/Z+wL/Z-p$. In region 2 this is $A-\delta-p$. In region 1,
+$K/Z\to1$, $R\to A$ and $wL/Z\le wL/K=LS\cdot Y/K\to0$ because $LS=x/(\Phi+x)\to0$. So $\dot Z/Z\to A-\delta-\cbar=G>0$,
+hence $K\to\infty$ and $\dot K/K\to G$. Also $\dot C/C\to G$, $Y/K\to A$, $c=pZ/K\to\cbar$ and $LS\to0$ (in region
+2, $LS=L/(K+L)$).
+
+\emph{Step 6 (which region).} The growth rate of $z=\gamma K/(\Phi L)$ tends to $G-a$. If $a<G$, $z\to\infty$, the
+economy is in region 1 eventually, and the wage $w=A^{(\sigma-1)/\sigma}(\gamma Y/L)^{1/\sigma}$ grows at
+$(G-a)/\sigma$. If $a=G$, then $w\ge A$, $w\le A\max\{1,(\gamma Y/(AL))^{1/\sigma}\}$ and $(1/t)\log(\gamma_tY_t)\to0$,
+so $(1/t)\log w_t\to0$. If $a>G$, $z\to0$, the economy is in region 2 eventually, $w=A$, and by
+Lemma~\ref{lem:region2} $\dot p=p(p-\cbar)$ there; any $p\ne\cbar$ either explodes (Lemma~\ref{lem:noexp}) or decays
+with $\int p<\infty$ (Lemma~\ref{lem:tv}(ii)), so $p=\cbar$ exactly. \qed
+
+\subsection{Proof of Theorem~\ref{thm:longrun}(c)}
+
+Let $a=a^*$, so $g^*=G$ and, by \eqref{eq:squeeze}, $d\log(x^{1/\theta}c)/dt=-(A-R)/\eta-a\gamma/\Phi\le0$. So
+$x^{1/\theta}c$ decreases to a limit $\ell\ge0$, and $\int(A-R)\,dt<\infty$ if $\ell>0$. As in (a), Step 1, $x\le
+\bar X+\xi$ eventually ($\bar X$ exists since $G<A-\delta$). On $[0,\bar X+\xi]$, $\psi=\varphi+(A-r)/\eta$ is
+positive for small $\xi$: $\psi(0)=\cbar>0$, on $(0,\bar X]$ $\varphi\ge0$ and $r<A$, and near $\bar X$ continuity
+applies. So $\psi\ge\nu>0$ there, and as in (b), Step 3, $c\ge\nu/4$ eventually; hence $x\to0$ if $\ell=0$. Suppose
+$\ell>0$. In region 2, $x^{1/\theta}c=\gamma^{1/(1-\sigma)}C/(\Phi L)\le(A+\beta)(\gamma^{\sigma/(1-\sigma)}+A\gamma^{1/(1-\sigma)}
+/((A-\delta)\Phi))\to0$ by Lemma~\ref{lem:noexp} and $K\le\Phi L/\gamma$; so for large $t$ the path is in region 1,
+where $c\le c_{hi}$, so $x\ge x_0:=(\ell/c_{hi})^\theta>0$; once $\gamma\le x_0/2$, $A-R\ge
+A(1-(1+x_0/2)^{-1/(1-\sigma)})>0$, so $\int(A-R)=\infty$, a contradiction. So $x\to0$, and (b), Steps 4--5, give
+$p\to\cbar$, growth of $C$, $K$, $Y$ at $G$ and $LS\to0$; since $a<G$, (b), Step 6, puts the economy in region 1
+eventually.
+
+\emph{The rate.} From some date $T$ on the economy is in region 1. Integrating \eqref{eq:squeeze},
+\[
+\log x_t=\theta(k_0-\log c_t)-\frac\theta\eta\int_T^t(A-R_s)\,ds-\theta\int_T^t\frac{a\gamma_s}{\Phi_s}ds
+\]
+for a constant $k_0$. In region 1, $\Phi+x=1+e$ with $e=x-\gamma>0$, so $A-R=A[1-(1+e)^{-1/(1-\sigma)}]$ and, as
+$\theta/(\eta(1-\sigma))=1/(\sigma\eta)$, $(\theta/\eta)(A-R)=B(x-\gamma)(1-\varepsilon_t)$ with
+$0\le\varepsilon_t\le M(x_t+\gamma_t)\to0$. Since $c_t\to\cbar>0$ and $\int\gamma<\infty$, the display becomes $\log
+x_t+B\int_T^t(1-\varepsilon_s)x_s\,ds=m_t$ with $m_t$ convergent. Take $T'\ge T$ with $\varepsilon\le1/4$ on
+$[T',\infty)$ and $U_t=\int_{T'}^tx_s\,ds$; then $\log x_t+BU_t\ge-\tilde m$ and $\log x_t+(3B/4)U_t\le\tilde m$ for
+a constant $\tilde m$. The first gives $\dot U\ge e^{-\tilde m}e^{-BU}$, so $e^{BU_t}\ge1+Be^{-\tilde m}(t-T')$; the
+second then gives $x_t=O(t^{-3/4})$, so $\int\varepsilon_sx_s\,ds\le M\int(x^2+x\gamma)<\infty$. Hence $\log
+x_t+BU_t\to\ell'$, so $d(e^{BU})/dt=Be^{\ell'+o(1)}$, $e^{BU_t}=Be^{\ell'}t(1+o(1))$ and $x_t=(1+o(1))/(Bt)$. As
+$LS=x/(\Phi+x)$, $tLS_t\to1/B$. By \eqref{eq:wageshare}, $w\gamma^{1/(1-\sigma)}=A\,LS^{1/(1-\sigma)}$, so
+$w_t\gamma_t^{1/(1-\sigma)}(Bt)^{1/(1-\sigma)}\to A$, and $\gamma_t^{-1/(1-\sigma)}=\gamma_0^{-1/(1-\sigma)}e^{Gt}$.
+\qed
+
+\subsection{Proof of Theorem~\ref{thm:longrun}(d)}
+
+Let $q_s=\exp(-\int_t^s(R-\delta))$. Integrating the budget constraint and using transversality (note
+$\lambda_s/\lambda_t=q_s$), $K_t=\int_t^\infty(C_s-w_sL)q_s\,ds$, so $K_t+W_t=\int_t^\infty C_sq_s\,ds$ with
+$W_t=\int_t^\infty w_sLq_s\,ds\ge AL/(A-\delta)$, because $w\ge A$ and $q_s\ge e^{-(A-\delta)(s-t)}$. By the Euler
+equation $C_sq_s=C_t\exp(-\int_t^s[(R-\delta)(1-1/\eta)+\rho/\eta])$. For $\eta\le1$ the factor $1-1/\eta\le0$ and
+$R\le A$, so the rate in the exponent is at least $(A-\delta)(1-1/\eta)+\rho/\eta=\cbar$, and $C_sq_s\le
+C_te^{-\cbar(s-t)}$. Hence $K_t+W_t\le C_t/\cbar$, so $C_t\ge\cbar(K_t+AL/(A-\delta))$. Only the technology at each
+date was used, so this holds for every continuous $\gamma_t$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:tent}}
+
+\emph{(i)} For $a=0$, $A\le w_t\le A\gamma_0^{-1/(1-\sigma)}$ by Lemma~\ref{lem:prices} and Theorem~\ref{thm:bounds}(i), so
+$\Gamma(0)=0$. The wage grows at $a/(1-\sigma)$ for $0<a<a^*$ (Theorem~\ref{thm:longrun}(a)), at $G$ for $a=a^*$ (c), at
+$(G-a)/\sigma$ for $a^*<a<G$ and at 0 for $a\ge G$ (b). The branches meet because $a^*/(1-\sigma)=G=(G-a^*)/\sigma$,
+and $(1/t)\log(w_t(a^*)/w_t(a))\to G-\Gamma(a)>0$ for $a\ne a^*$. As $w\ge A$, both $\int_0^Tw_t(a^*)dt$ and
+$\int_0^Tw_t(a)dt$ diverge, and the ratio of the integrals tends to infinity with the ratio of the integrands.
+
+\emph{(ii)} Combine Theorem~\ref{thm:longrun}(a)--(c): with $R^*=\rho+\delta+\eta a/(1-\sigma)$,
+$dLS^*/da=-\eta(R^*/A)^{1-\sigma}/R^*<0$ (as $d R^*/da=\eta/(1-\sigma)$), and $R^*\to A$ as $a\to a^*$.
+
+\emph{(iii)} Let $0\le a<a'$, so $\Phi_t(a')>\Phi_t(a)$ for $t>0$, and let $(K,C)$ be optimal under $a$. Under $a'$, the
+capital path $K$ with consumption $C'=C+Y_t^{a'}(K_t)-Y_t^a(K_t)\ge C$ is feasible by Lemma~\ref{lem:alloc}, so
+$V(a')\ge V(a)$. If $0<a<G$, the path under $a$ is eventually in region 1 (Theorem~\ref{thm:longrun}(a)--(c)), where
+$C'>C$ by the strict part of Lemma~\ref{lem:alloc}, so $V(a')>V(a)$.
+
+\emph{(iv)} As $A\le w_t\le A(K_t+L)/L$ (Lemma~\ref{lem:prices}: $wL\le Y\le A(K+L)$) and $K$ grows at most
+exponentially, for each $\varepsilon>0$ there is $M_\varepsilon$ with $|\log w_t-\Gamma(a)t|\le\varepsilon
+t+M_\varepsilon$, and $\rho_w^2\int_0^\infty e^{-\rho_wt}(\varepsilon t+M_\varepsilon)dt=\varepsilon+\rho_wM_\varepsilon$,
+while $\rho_w^2\int_0^\infty e^{-\rho_wt}\Gamma t\,dt=\Gamma$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:bounds}}
+
+\emph{(i)} In region 2, $w=A$. In region 1, $\gamma w^{1-\sigma}=A^{1-\sigma}LS\le A^{1-\sigma}$ by
+\eqref{eq:wageshare}, and $w=A^{(\sigma-1)/\sigma}(\gamma Y/L)^{1/\sigma}\le A(\gamma(K+L)/L)^{1/\sigma}$ by
+Lemma~\ref{lem:prices}.
+
+\emph{(ii)} By Theorem~\ref{thm:longrun}(d), $C_t\ge\cbar Z_t$. Since $Y\le A(K+L)$ and $A(K+L)-\delta K=(A-\delta)Z$,
+\[
+\dot Z=Y-\delta K-C\le(A-\delta)Z-\cbar Z=GZ,
+\]
+so $K_t+L\le Z_t\le Z_0e^{Gt}$, as $Z-(K+L)=\delta L/(A-\delta)\ge0$. With $u=-\log\gamma_t$ and
+$S=Gt+\log(Z_0/L)$, the caps give, in region 1, $\log(w_t/A)\le\min(u/(1-\sigma),(S-u)/\sigma)\le S$, the two terms
+being equal at $u=(1-\sigma)S$; in region 2, $w=A\le AZ_0/L$. For the integral, the Euler equation gives
+$C_t=C_0e^{Gt}E_t$ with $E_t=\exp(-\int_0^t(A-R)/\eta)$, nonincreasing, and $K\le Z\le C/\cbar$. As $Y=RK+wL\le
+A(K+L)$, $wL\le(A-R)K+AL$, so $e^{-Gt}w_tL\le(C_0/\cbar)(A-R_t)E_t+ALe^{-Gt}$. Since $(A-R)E=-\eta\dot E$,
+$\int_0^\infty e^{-Gt}w_t\,dt\le\eta C_0/(\cbar L)+A/G$, and $C_0<(A+\beta)(K_0+L)$ by Lemma~\ref{lem:noexp}.
+
+\emph{(iii)} A date with $w_t>A$ is in region 1, and there $\log(w_t/A)\ge S-\xi$ together with the two caps gives
+$(1-\sigma)(S-\xi)\le u\le(1-\sigma)S+\sigma\xi$, that is, $u_t-(1-\sigma)S_t\in[-(1-\sigma)\xi,\sigma\xi]$, an interval
+of length $\xi$. Subtracting at $t_1$ and $t_2$, $|u_{t_2}-u_{t_1}-a^*(t_2-t_1)|\le\xi$.
+
+\emph{(iv)} Let $\gamma_n=(Le^{-Gn}/Z_0)^{1-\sigma}$, the value at which the caps meet at $t=n$, and $h_n=2^{-n}$.
+Let $\gamma_t=\min(1/2,L/(2Z_0))e^{-Gt}$ except on the intervals $[n-h_n,n+h_n]$ for $n\ge n_0$, with $n_0\ge1$ such that
+$\gamma_n\le1/2$, on which $\gamma$ is piecewise linear with peak $\gamma_n$ at $t=n$. Then $\gamma$ is continuous and
+$\gamma_t\to0$. As $\eta\le1$, $K_t\le Z_0e^{Gt}$ by (ii), so off the intervals
+$\gamma K\le L/2\le\Phi L$ (region 2, $R=A$), so $\int_0^\infty(A-R)\,dt\le A\sum2h_n\le2A$. With $C_0\ge\cbar Z_0$,
+$C_t\ge\cbar Z_0e^{-2A/\eta}e^{Gt}$, and by Lemma~\ref{lem:noexp}, $K_t+L>m_0Z_0e^{Gt}$ with
+$m_0=\cbar e^{-2A/\eta}/(A+\beta)$. At $t=n$, $x=\gamma_n^{1/\sigma}\Phi^{-\theta}(K_n/L)^\theta=\Phi^{-\theta}
+(K_n/(Z_0e^{Gn}))^\theta\in[(m_0/2)^\theta,2^\theta]$ for large $n$, so $x>\gamma_n$ (region 1),
+$LS\ge(m_0/2)^\theta/(1+2^\theta)$, $Y/K=f_n(x)\ge A(1+2^\theta)^{-\sigma/(1-\sigma)}$, and $w_n=LS\cdot(Y/K)\cdot
+K_n/L\ge me^{Gn}$ for some $m>0$ and all large $n$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:schedules}}
+
+\emph{Convergence.} Here $a_t\ge a^*$ and $a_t\to a^*$. By \eqref{eq:squeeze}, $d\log(x^{1/\theta}c)/dt=-h_t/\theta
+-(A-R)/\eta-a_t\gamma/\Phi\le0$, as $a_t/(1-\sigma)=G+h_t/\theta$. The argument of the proof of
+Theorem~\ref{thm:longrun}(c) applies with uniform convergence of the fields (the hazard enters only the $x$
+equation and only through $a_t\to a^*$): $x^{1/\theta}c$ decreases to $\ell$; $c$ is eventually bounded below; if
+$\ell>0$ the path is eventually in region 1 with $x$ bounded below and $\int(A-R)=\infty$, a contradiction. So $x\to0$,
+and (b), Steps 4--5, give $c\to\cbar$ and $R\to A$.
+
+\emph{(i)} Multiplying \eqref{eq:squeeze} by $\theta$ (note $\theta\sigma/(1-\sigma)=1$),
+\[
+\frac{d}{dt}\big[\log x+\theta\log c+H\big]=-\frac\theta\eta(A-R)-\frac{\theta a_t\gamma}\Phi\le0,
+\]
+so, as $c$ converges, $x_t=O(e^{-H_t})$ is integrable. As $A-R\le Ax/(1-\sigma)$ in region 1 (Bernoulli's
+inequality, $\Phi+x\ge1$), $R=A$ in region 2 and $\int\gamma<\infty$, the right side is integrable, and
+$x_te^{H_t}\to X_\infty\in(0,\infty)$. Since $\gamma_t=\gamma_0e^{-a^*t-\sigma H_t}$ and $H_t=o(t)$, eventually
+$x>\gamma$ (region 1), where \eqref{eq:wageshare} gives $w_t^{1-\sigma}=A^{1-\sigma}x_t/(\gamma_t(\Phi_t+x_t))$ and so
+$w_te^{H_t-Gt}\to A(X_\infty/\gamma_0)^{1/(1-\sigma)}$. For $h_t=p/(t_0+t)$, $e^{-H_t}=(1+t/t_0)^{-p}$, integrable
+when $p>1$; comparing with Theorem~\ref{thm:longrun}(c), the ratio of the wages grows like $t^{1/(1-\sigma)-p}$.
+
+\emph{(ii)} Let $\nu(\cdot)=\int_0^\infty\mathbf 1\{H_t\in\cdot\}e^{-H_t}dt$, a finite measure. Choose $s_0=0$ and
+$s_k\uparrow\infty$ with $s_{k+1}\ge s_k+2$ and $\nu([s_k,\infty))\le4^{-k}$ for $k\ge1$, and a $C^1$ function $\phi$
+with $0\le\phi'\le1/2$ and $\phi=k\log2$ on $[s_k,s_{k+1}-2]$. Put $H'=H-\phi(H)$. Then $h'=h(1-\phi'(H))\in[h/2,h]$,
+and $\int e^{-H'}dt=\int e^{\phi}d\nu\le2\nu([0,\infty))+\sum_{k\ge1}2^{k+1}4^{-k}<\infty$. By (i) applied to $h$ and
+$h'$, $w'_t/w_t$ is $e^{\phi(H_t)}\to\infty$ times a factor with a positive limit; $H_t\to\infty$ because
+$\int e^{-H}<\infty$.
+
+\emph{(iii)} By Theorem~\ref{thm:bounds}(ii), $\int e^{-Gt}w_t\,dt<\infty$ on every path, while $w_t\ge
+me^{Gt-H_t}$ at all late dates would make it infinite. \qed
+
+\subsection{Proof of Proposition~\ref{prop:finite}}
+
+By Lemma~\ref{lem:prices}, $Y\le A(K+L)$, so $\dot Z=\dot K\le A(K+L)-\delta K=\bar rZ$ and $K_t+L\le Z_t\le Z_0e^{\bar rt}$.
+The caps of Theorem~\ref{thm:bounds}(i) use only the technology, so in region 1, with $K+L\le Z_0e^{\bar rt}$,
+$\log(w_t/A)\le\min\{s_t/(1-\sigma),(\Lambda_t-s_t)/\sigma\}$; if $s_t\le(1-\sigma)\Lambda_t$ the minimum is
+$s_t/(1-\sigma)=\Lambda_t-[(1-\sigma)\Lambda_t-s_t]/(1-\sigma)$, and otherwise $(\Lambda_t-s_t)/\sigma=\Lambda_t-[s_t-(1-\sigma)\Lambda_t]/\sigma$. In
+region 2, $\log(w/A)=0$; together, $\log(w_t/A)\le\max\{0,\Lambda_t-d\}$. The statement on the average
+hazard is proved as Theorem~\ref{thm:bounds}(iii), with $\bar r$ in place of $G$. Finally, by the Cauchy--Schwarz inequality,
+$(s_t-s_0)^2=(\int_0^ta)^2\le t\int_0^ta^2\le2t\mathcal B/\kappa$. \qed
+
+\section{How this work was carried out}\label{sec:howdone}
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI)
+and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
+problem, directed the work at each stage, decided which results to pursue and set the standards of verification.
+Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the
+computations and to draft the text. The author has read the statements of the results and followed the overall
+structure of the proofs, but has not checked every argument line by line. The line-by-line verification was
+delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where
+needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+
+\paragraph{Status of the claims:} Proposition~\ref{prop:existence}, Theorems~\ref{thm:longrun}--\ref{thm:schedules}
+and Proposition~\ref{prop:finite} are proved in Section~\ref{sec:proofs} and Appendix~\ref{app:existence}; the proof
+of Theorem~\ref{thm:longrun}(a) uses published results on asymptotically autonomous and planar flows. The limits of
+Theorem~\ref{thm:longrun}, the bounds of Theorem~\ref{thm:bounds} and the ceiling of Proposition~\ref{prop:finite}
+were also checked on computed paths (the last on 2,000 random feasible paths). Everything in
+Section~\ref{sec:finite} after Proposition~\ref{prop:finite} is computed, not proved.
+
+\paragraph{Limits:} see Section~\ref{sec:limits}. In addition, the tail of the boundary-value problem fixes $C/K$ at
+a distant date to its limit; moving that date changes the reported wages by less than $10^{-8}$ in relative terms
+in the checks, but this is a numerical, not a proved, error bound.
+
+\paragraph{Programs and saved outputs:} the programs (Python 3.11 with NumPy and SciPy) are in \texttt{code/}, with
+a \texttt{README.md} that gives the command, the run time and the statement supported by each; their outputs are
+in \texttt{results/}. Each program was run twice with identical output.
+
+\appendix
+\section{Proof of Proposition~\ref{prop:existence}}\label{app:existence}
+
+\emph{Technology.} At each date $Y_t$ is nondecreasing, concave and $C^1$ in $K$, with $0<R\le A$ and $Y_t(K)\ge
+wL\ge AL$: it is linear in region 2 and CES in region 1, and $R=A(\Phi+x)^{-1/(1-\sigma)}$ is decreasing in region 1 and
+equals $A$ at the boundary $x=\gamma$. Write $F_t(K)=Y_t(K)-\delta K$ and feasibility as $\dot K\le F_t(K)-C$,
+$K\ge0$, $C\ge0$; an optimum holds it with equality, since slack could be consumed.
+
+\emph{Bounds and finite value.} From $\dot K\le(A-\delta)K+AL-C$ and $K\ge0$, every feasible path has
+$\int_0^\infty e^{-(A-\delta)t}C_t\,dt\le M:=K_0+AL/(A-\delta)$. Constant consumption $c_0\in(0,AL)$ is feasible, so
+the value exceeds $-\infty$. For $\eta>1$ utility is negative. For $\eta<1$, H\"older's inequality with exponents
+$1/(1-\eta)$ and $1/\eta$ gives $\int_T^\infty e^{-\rho t}C^{1-\eta}dt\le M^{1-\eta}(\int_T^\infty
+e^{-\hat\rho t/\eta}dt)^\eta$ with $\hat\rho=\rho-(1-\eta)(A-\delta)>0$ by (A2). For $\eta=1$, $\log C\le
+C^\epsilon/(e\epsilon)$ with $\epsilon(A-\delta)<\rho$ gives a bound of the same kind. So the value $V$ is finite, and
+for $\eta\le1$ the tails $\int_T^\infty e^{-\rho t}u(C)^+dt$ are small uniformly over feasible paths.
+
+\emph{A maximizing sequence and its limit.} Take feasible $(K^n,C^n)$ whose utilities tend to $V$. The $C^n$ are
+bounded in $L^1$ for the finite measure $e^{-(A-\delta)t}dt$, so by Koml\'os's theorem (Koml\'os 1967) a subsequence
+has Ces\`aro means converging almost everywhere; let $\hat C$ be their limit where it exists and 0 elsewhere.
+$\hat C\ge0$ is measurable and, by Fatou's lemma, $\int_0^\infty e^{-(A-\delta)t}\hat C_t\,dt\le M$. Replace
+$(K^n,C^n)$ by the same Ces\`aro means: these paths are feasible because $F_t$ is concave and the rest of the
+constraint is linear, and, $u$ being concave, their utilities are at least the averages of the old ones. On each
+$[0,T]$ the $K^n$ are uniformly bounded and of uniformly bounded variation, so by Helly's selection theorem and a
+diagonal argument a further subsequence converges pointwise to some $\hat K\ge0$ with $\hat K_0=K_0$. Passing to the
+limit in $K^n_t-K^n_s\le\int_s^t(F_\tau(K^n)-C^n)d\tau$ (dominated convergence for the first term, Fatou's lemma for
+$C^n$) gives
+\[
+\hat K_t-\hat K_s\le\int_s^t\big(F_\tau(\hat K_\tau)-\hat C_\tau\big)d\tau\qquad\text{for all }0\le s<t.\qquad(*)
+\]
+
+\emph{Comparison.} Extend $F_t$ to $K<0$ by $F_t(K)=F_t(0)+(A-\delta)K$. Then $F_t(K)-\hat C_t$ is measurable in $t$
+and Lipschitz in $K$ with constant $A+\delta$, so $\dot{\tilde K}=F_t(\tilde K)-\hat C_t$, $\tilde K_0=K_0$, has a unique
+absolutely continuous solution on $[0,\infty)$. We show $\tilde K\ge\hat K$. By $(*)$ and $F_\tau(K)\le A(K+L)$,
+$\hat K$ has no upward jumps: $\hat K_t\le\liminf_{s\uparrow t}\hat K_s$. Let $D=\hat K-\tilde K$ and suppose
+$D_{t_1}>0$. Let $s_0=\sup\{s\le t_1:D_s\le0\}$. Since $\tilde K$ is continuous and $\hat K$ has no upward jumps,
+$D_{s_0}\le0$, so $s_0<t_1$ and $D>0$ on $(s_0,t_1]$. There, subtracting the equation for $\tilde K$ from $(*)$ gives
+$D_t\le\int_{s_0}^t(F_\tau(\hat K_\tau)-F_\tau(\tilde K_\tau))d\tau\le A\int_{s_0}^tD_\tau d\tau$, because $Y_t$ has
+slope at most $A$ and $-\delta K$ is nonincreasing. Gronwall's inequality gives $D\le0$ on $(s_0,t_1]$, a
+contradiction. Hence $\tilde K\ge\hat K\ge0$, the extension is never used, and $(\tilde K,\hat C)$ is feasible.
+
+\emph{Optimality of the limit.} The utility of $\hat C$ is at least the limit of the utilities of the $C^n$: for
+$\eta>1$ by Fatou's lemma applied to $-u\ge0$; for $\eta\le1$ by Vitali's theorem, since the tails are uniformly
+small and on each $[0,T]$ the functions $(C^n)^{1-\eta}$ (for $\eta=1$, $\log^+C^n$) are uniformly integrable, with
+the negative part of $\log$ handled by Fatou's lemma. So $(\tilde K,\hat C)$ is optimal.
+
+\emph{Euler equation.} Let $J=[0,\bar t)$, with $\bar t\le\infty$ the first date at which $K=0$, and
+$\mathcal D(t)=\exp(\int_0^t(R-\delta))$, continuous in $t$. Take Lebesgue points $t_1<t_2$ in $J$ of $C$ and of
+$u'(C)$, and small $h,\epsilon>0$. (i) If $C(t_1)>0$, lower consumption by $\epsilon$ on the part of $[t_1,t_1+h]$
+where $C\ge C(t_1)/2$, and raise it on $[t_2,t_2+h]$ just enough to restore capital at $t_2+h$. Capital is higher in
+between, so the path is feasible, and the extra capital at $t_2$ is $\epsilon h\,\mathcal D(t_2)/\mathcal
+D(t_1)(1+o(1))$. The utility change, $\epsilon h[e^{-\rho t_2}u'(C(t_2))\mathcal D(t_2)/\mathcal D(t_1)-e^{-\rho
+t_1}u'(C(t_1))](1+o(1))$, cannot be positive, so $M(t):=e^{-\rho t}u'(C(t))\mathcal D(t)$ has $M(t_2)\le
+M(t_1)<\infty$, and $C(t_2)>0$. (ii) If $C(t_2)>0$, the reverse perturbation is feasible for small $\epsilon h$, as
+$K$ is bounded away from 0 on $[t_1,t_2+h]$, and gives $M(t_1)\le M(t_2)$. So either $C>0$ almost everywhere on $J$
+or $C=0$ almost everywhere on $J$; in the second case $\dot K\ge-\delta K$ keeps $K$ positive, $J=[0,\infty)$ and
+the path is worse than constant $c_0$. Hence $M$ is constant almost everywhere on $J$, and $C$ has the continuous
+version $C(t)=C(0)\exp(\int_0^t(R-\delta-\rho)/\eta)$; this is the costate condition of the maximum principle
+(Halkin 1974), derived directly.
+
+\emph{Capital stays positive.} Otherwise let $t_1>0$ be the first date with $K=0$. Just before $t_1$, $z<1$, so $R=A$
+and $C$ grows at rate $G>0$. Let $C_-=\lim_{t\uparrow t_1}C_t$. If $C_-\le AL$, then $\dot K=(A-\delta)K+AL-C>0$ just
+before $t_1$ and $K$ cannot reach 0 at $t_1$. If $C_->AL$, lower consumption by $\epsilon$ on $[t_1-h,t_1]$ and raise
+it by $\epsilon$ on $[t_1,t_1+h]$; the extra capital earns $A-\delta\ge0$ in region 2, so the path is feasible. On the
+old path, $K_{t_1}=0$, $K\ge0$ and $Y\le A(K+L)$, so $C$ averages at most $AL+o(1)$ on $[t_1,t_1+h]$, and by
+Jensen's inequality ($u'$ is convex) $u'(C)$ averages at least $u'(AL)-o(1)$ there. The utility gain
+$\epsilon he^{-\rho t_1}[u'(AL)-u'(C_-)+o(1)]$ is positive for small $h$, a contradiction. So $K>0$ always.
+
+\emph{Transversality.} Fix $T$ and small $\epsilon,h>0$, let $m_t=\min(1,\max(0,(t-T)/h))$, and take
+$K'=(1-\epsilon m)K$ with consumption $C'=(1-\epsilon m)C+\epsilon\dot mK\ge(1-\epsilon)C$. This is feasible: by
+concavity and $Y_t(0)\ge0$, $Y_t((1-\epsilon m)K)\ge(1-\epsilon m)Y_t(K)$. Optimality and concavity of $u$ give
+$0\ge\int e^{-\rho t}[u(C')-u(C)]dt\ge\epsilon\int e^{-\rho t}u'(C')(\dot mK-mC)dt$. Dividing by $\epsilon$, letting
+$\epsilon\to0$ (dominated convergence) and then $h\to0$ gives $e^{-\rho T}C_T^{-\eta}K_T\le\int_T^\infty e^{-\rho
+t}C_t^{1-\eta}dt$, the tail of a convergent integral, which tends to 0. This is the scaling argument of Ekeland and
+Scheinkman (1986) and Kamihigashi (2001). \qed
+
+\section*{References}
+\begin{list}{}{\leftmargin=1.5em\itemindent=-1.5em\itemsep=2pt\parsep=0pt}
+\small
+\item Acemoglu, D. and P. Restrepo (2018). The race between man and machine: implications of technology for growth,
+factor shares, and employment. \emph{American Economic Review} 108(6), 1488--1542.
+\url{https://doi.org/10.1257/aer.20160696}
+\item Acemoglu, D. and P. Restrepo (2022). Tasks, automation, and the rise in U.S. wage inequality.
+\emph{Econometrica} 90(5), 1973--2016. \url{https://doi.org/10.3982/ECTA19815}
+\item Aghion, P., B. F. Jones and C. I. Jones (2019). Artificial intelligence and economic growth. In A. Agrawal,
+J. Gans and A. Goldfarb (eds.), \emph{The Economics of Artificial Intelligence: An Agenda}, University of Chicago
+Press, 237--282. \url{https://doi.org/10.7208/chicago/9780226613475.003.0009}
+\item Beraja, M. and N. Zorzi (2025). Inefficient automation. \emph{Review of Economic Studies} 92(1), 69--96.
+\url{https://doi.org/10.1093/restud/rdae019}
+\item Bond, P. and L. Kremens (2026). Income and inequality under asymptotically full automation. Working paper,
+University of Washington, draft of 24 March 2026 (first draft June 2023).
+\url{https://faculty.washington.edu/apbond/research/260324\%20Automation.pdf}
+\item Costinot, A. and I. Werning (2023). Robots, trade, and Luddism: a sufficient statistic approach to optimal
+technology regulation. \emph{Review of Economic Studies} 90(5), 2261--2291. \url{https://doi.org/10.1093/restud/rdac076}
+\item Ekeland, I. and J. A. Scheinkman (1986). Transversality conditions for some infinite horizon discrete time
+optimization problems. \emph{Mathematics of Operations Research} 11(2), 216--229.
+\url{https://doi.org/10.1287/moor.11.2.216}
+\item Guerreiro, J., S. Rebelo and P. Teles (2022). Should robots be taxed? \emph{Review of Economic Studies} 89(1),
+279--311. \url{https://doi.org/10.1093/restud/rdab019}
+\item Halkin, H. (1974). Necessary conditions for optimal control problems with infinite horizons.
+\emph{Econometrica} 42(2), 267--272. \url{https://doi.org/10.2307/1911976}
+\item Hirsch, M. W., H. L. Smith and X.-Q. Zhao (2001). Chain transitivity, attractivity, and strong repellors for
+semidynamical systems. \emph{Journal of Dynamics and Differential Equations} 13(1), 107--131.
+\url{https://doi.org/10.1023/A:1009044515567}
+\item Jones, B. F. and X. Liu (2024). A framework for economic growth with capital-embodied technical change.
+\emph{American Economic Review} 114(5), 1448--1487. \url{https://doi.org/10.1257/aer.20221180}
+\item Kamihigashi, T. (2001). Necessity of transversality conditions for infinite horizon problems.
+\emph{Econometrica} 69(4), 995--1012. \url{https://doi.org/10.1111/1468-0262.00227}
+\item Koml\'os, J. (1967). A generalization of a problem of Steinhaus. \emph{Acta Mathematica Academiae
+Scientiarum Hungaricae} 18(1--2), 217--229. \url{https://doi.org/10.1007/BF02020976}
+\item Korinek, A. and J. E. Stiglitz (2019). Artificial intelligence and its implications for income distribution
+and unemployment. In A. Agrawal, J. Gans and A. Goldfarb (eds.), \emph{The Economics of Artificial Intelligence: An
+Agenda}, University of Chicago Press, 349--390. \url{https://doi.org/10.7208/chicago/9780226613475.003.0014}
+\item Korinek, A. and D. Suh (2024). Scenarios for the transition to AGI. NBER Working Paper 32255; arXiv:2403.12107.
+\url{https://doi.org/10.3386/w32255}
+\item Mischaikow, K., H. Smith and H. R. Thieme (1995). Asymptotically autonomous semiflows: chain recurrence and
+Lyapunov functions. \emph{Transactions of the American Mathematical Society} 347(5), 1669--1685.
+\url{https://doi.org/10.1090/S0002-9947-1995-1290727-7}
+\item Moll, B., L. Rachel and P. Restrepo (2022). Uneven growth: automation's impact on income and wealth inequality.
+\emph{Econometrica} 90(6), 2645--2683. \url{https://doi.org/10.3982/ECTA19417}
+\item Perko, L. (2001). \emph{Differential Equations and Dynamical Systems}, 3rd ed. Springer, New York.
+\url{https://doi.org/10.1007/978-1-4613-0003-8}
+\item Thieme, H. R. (1992). Convergence results and a Poincar\'e--Bendixson trichotomy for asymptotically autonomous
+differential equations. \emph{Journal of Mathematical Biology} 30(7), 755--763. \url{https://doi.org/10.1007/BF00173267}
+\item Trammell, P. and A. Korinek (2023). Economic growth under transformative AI. NBER Working Paper 31815; published
+in \emph{Annual Review of Economics} 18(1) (2026), 589--611. \url{https://doi.org/10.3386/w31815};
+\url{https://doi.org/10.1146/annurev-economics-051624-061002}
+\item Zeira, J. (1998). Workers, machines, and economic growth. \emph{Quarterly Journal of Economics} 113(4),
+1091--1117. \url{https://doi.org/10.1162/003355398555847}
+\end{list}
+
+\end{document}

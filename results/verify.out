@@ -1,0 +1,43 @@
+A and B. Theorems 1 and 3 on computed saddle paths
+parameters A=0.15 rho=0.02 delta=0.05 eta=1 sigma=0.5 gamma0=0.3 K0=4.6667: G=0.08000 a*=0.04000
+  a=0.500a*: t=375 LS=0.14412 (limit 0.14365) R=0.10992 (0.11000) C/K=0.03849 (0.03845) gK=0.03986 (0.04000) gw=0.03973 (0.04000) | change with T_end: 1.3e-13
+     max w/cap=0.81898405 min C/(cbar Z)=1.92450260 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=5.7329 (truncated) bound 64.2083
+  a=0.800a*: t=375 LS=0.05589 (limit 0.05484) R=0.13370 (0.13400) C/K=0.02787 (0.02777) gK=0.06358 (0.06400) gw=0.06320 (0.06400) | change with T_end: 2.2e-10
+     max w/cap=0.89135455 min C/(cbar Z)=1.39354041 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=6.2658 (truncated) bound 64.2083
+  a=1.300a*: t=375 LS=0.00002 (limit 0.00000) R=0.14999 (0.15000) C/K=0.02000 (0.02000) gK=0.07999 (0.08000) gw=0.05598 (0.05600) | change with T_end: 9.0e-12
+     max w/cap=0.99996115 min C/(cbar Z)=1.00006623 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=6.3491 (truncated) bound 64.2083
+  a=1.800a*: t=375 LS=0.00000 (limit 0.00000) R=0.15000 (0.15000) C/K=0.02000 (0.02000) gK=0.08000 (0.08000) gw=0.01600 (0.01600) | change with T_end: 6.2e-11
+     max w/cap=1.00000000 min C/(cbar Z)=1.00000000 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=4.8074 (truncated) bound 64.2083
+  a=2.500a*: t=375 LS=0.00000 (limit 0.00000) R=0.15000 (0.15000) C/K=0.02000 (0.02000) gK=0.08000 (0.08000) gw=0.00000 (0.00000) | change with T_end: 4.6e-11
+     max w/cap=1.00000000 min C/(cbar Z)=1.00000000 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=3.2748 (truncated) bound 64.2083
+parameters A=0.15 rho=0.06 delta=0.05 eta=0.5 sigma=0.3 gamma0=0.3 K0=4.6667: G=0.08000 a*=0.05600
+  a=0.500a*: t=375 LS=0.09533 (limit 0.09532) R=0.13000 (0.13000) C/K=0.05370 (0.05370) gK=0.03999 (0.04000) gw=0.03998 (0.04000) | change with T_end: 5.4e-10
+     max w/cap=0.93454386 min C/(cbar Z)=2.68495621 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=4.5757 (truncated) bound 54.2917
+  a=0.800a*: t=375 LS=0.03766 (limit 0.03764) R=0.14200 (0.14200) C/K=0.03356 (0.03355) gK=0.06398 (0.06400) gw=0.06395 (0.06400) | change with T_end: 6.9e-09
+     max w/cap=0.94889937 min C/(cbar Z)=1.67792481 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=5.0605 (truncated) bound 54.2917
+  a=1.300a*: t=375 LS=0.00000 (limit 0.00000) R=0.15000 (0.15000) C/K=0.02000 (0.02000) gK=0.08000 (0.08000) gw=0.02400 (0.02400) | change with T_end: 3.3e-11
+     max w/cap=1.00000000 min C/(cbar Z)=1.00000000 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=4.8826 (truncated) bound 54.2917
+  a=1.800a*: t=375 LS=0.00000 (limit 0.00000) R=0.15000 (0.15000) C/K=0.02000 (0.02000) gK=0.08000 (0.08000) gw=0.00000 (0.00000) | change with T_end: 4.1e-11
+     max w/cap=1.00000000 min C/(cbar Z)=1.00000000 max (K+L)/(Z0 e^{Gt})=0.918919 int e^{-Gt}w=3.7637 (truncated) bound 54.2917
+  a=2.500a*: t=375 LS=0.00000 (limit 0.00000) R=0.15000 (0.15000) C/K=0.02000 (0.02000) gK=0.08000 (0.08000) gw=0.00000 (0.00000) | change with T_end: 2.8e-11
+     max w/cap=1.00000000 min C/(cbar Z)=1.00000000 max (K+L)/(Z0 e^{Gt})=0.930181 int e^{-Gt}w=2.9888 (truncated) bound 54.2917
+parameters A=0.5 rho=0.04 delta=0.1 eta=2 sigma=0.5 gamma0=0.392 K0=4.6000: G=0.18000 a*=0.09000
+  a=0.500a*: t=167 LS=0.20047 (limit 0.20000) R=0.31976 (0.32000) C/K=0.21005 (0.21000) gK=0.08968 (0.09000) gw=0.08946 (0.09000) | change with T_end: 5.2e-13
+     max w/cap=0.70567259
+  a=0.800a*: t=167 LS=0.07562 (limit 0.07480) R=0.42724 (0.42800) C/K=0.21858 (0.21860) gK=0.14318 (0.14400) gw=0.14259 (0.14400) | change with T_end: 1.2e-12
+     max w/cap=0.85448319
+  a=1.300a*: t=167 LS=0.00002 (limit 0.00000) R=0.49998 (0.50000) C/K=0.22000 (0.22000) gK=0.17981 (0.18000) gw=0.12583 (0.12600) | change with T_end: 3.6e-12
+     max w/cap=0.99995705
+  a=1.800a*: t=167 LS=0.00000 (limit 0.00000) R=0.50000 (0.50000) C/K=0.22000 (0.22000) gK=0.17984 (0.18000) gw=0.03597 (0.03600) | change with T_end: 1.8e-11
+     max w/cap=1.00000000
+  a=2.500a*: t=167 LS=0.00000 (limit 0.00000) R=0.50000 (0.50000) C/K=0.22000 (0.22000) gK=0.17984 (0.18000) gw=0.00000 (0.00000) | change with T_end: 3.5e-11
+     max w/cap=1.00000000
+
+C. Proposition 2 on random feasible paths
+random feasible paths: 2000; largest log(w/A) - ceiling = 2.193e-15 (must be <= 0 up to rounding, about 1e-14)
+
+D. shooting against boundary-value solutions (Korinek-Suh Table 2 parameters)
+a=0.03 C0 (BVP) = 1.612163048628  C0 (shooting) = 1.612163048629  relative difference 4.5e-13
+a=0.09 C0 (BVP) = 1.592101751838  C0 (shooting) = 1.592101751843  relative difference 3.0e-12
+a=0.15 C0 (BVP) = 1.548139308223  C0 (shooting) = 1.548139308226  relative difference 2.0e-12
+a=0.25 C0 (BVP) = 1.468581694240  C0 (shooting) = 1.468581694214  relative difference 1.7e-11

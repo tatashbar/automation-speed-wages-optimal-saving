@@ -1,0 +1,14 @@
+case base: a* = 0.09000, G = 0.18000
+  a = 0.50 a*: last date with w(a) > w(a*): 9.8 ; last horizon with cumulative wage under a larger: 14.2
+  a = 0.75 a*: last date with w(a) > w(a*): 13.9 ; last horizon with cumulative wage under a larger: 19.6
+  a = 0.90 a*: last date with w(a) > w(a*): 18.2 ; last horizon with cumulative wage under a larger: 24.8
+  a = 1.10 a*: last date with w(a) > w(a*): 78.1 ; last horizon with cumulative wage under a larger: 83.8
+  a = 1.25 a*: last date with w(a) > w(a*): never ; last horizon with cumulative wage under a larger: never
+  a = 1.50 a*: last date with w(a) > w(a*): never ; last horizon with cumulative wage under a larger: never
+case alt: a* = 0.04000, G = 0.08000
+  a = 0.50 a*: last date with w(a) > w(a*): 10.1 ; last horizon with cumulative wage under a larger: 15.1
+  a = 0.75 a*: last date with w(a) > w(a*): 12.1 ; last horizon with cumulative wage under a larger: 17.9
+  a = 0.90 a*: last date with w(a) > w(a*): 14.4 ; last horizon with cumulative wage under a larger: 21.2
+  a = 1.10 a*: last date with w(a) > w(a*): 258.2 ; last horizon with cumulative wage under a larger: 271.8
+  a = 1.25 a*: last date with w(a) > w(a*): never ; last horizon with cumulative wage under a larger: never
+  a = 1.50 a*: last date with w(a) > w(a*): never ; last horizon with cumulative wage under a larger: never

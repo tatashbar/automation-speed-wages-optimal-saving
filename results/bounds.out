@@ -1,0 +1,8 @@
+case base (eta = 2)
+  T=10 best constant U=3.36169 | resource ceiling 24.23408 (gap 20.872, CE 1158.4%)
+  T=25 best constant U=11.02244 | resource ceiling 83.02157 (gap 71.999, CE 9420.5%)
+  T=50 best constant U=27.28271 | resource ceiling 171.69953 (gap 144.417, CE 79597.6%)
+case alt (eta = 1)
+  T=10 best constant U=-7.94242 | resource ceiling 3.20444 (gap 11.147, CE 286.7%) | optimal-saving ceiling 2.43504 (gap 10.377, CE 252.2%)
+  T=25 best constant U=-13.45332 | resource ceiling 15.28304 (gap 28.736, CE 516.2%) | optimal-saving ceiling 11.98003 (gap 25.433, CE 400.0%)
+  T=50 best constant U=-14.30338 | resource ceiling 35.43937 (gap 49.743, CE 898.6%) | optimal-saving ceiling 28.01444 (gap 42.318, CE 608.3%)
